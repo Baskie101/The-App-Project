@@ -1,6 +1,7 @@
 import { Image } from 'expo-image';
-import { Stack, useLocalSearchParams } from 'expo-router';
+import { router, Stack, useLocalSearchParams } from 'expo-router';
 import {
+  Alert,
   Linking,
   Pressable,
   ScrollView,
@@ -10,18 +11,23 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { formatPrice } from '@/components/listing-card';
+import { formatMoney } from '@/constants/currencies';
 import { Brand } from '@/constants/theme';
-import { getListing } from '@/data/listings';
+import { useCart } from '@/context/cart';
+import { useListings } from '@/context/listings';
 
 export default function ListingDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const listing = getListing(id);
+  const { getById, loading } = useListings();
+  const listing = getById(id);
+  const cart = useCart();
 
   if (!listing) {
     return (
       <View style={styles.missing}>
-        <Text style={styles.missingText}>Sorry, this listing isn’t available.</Text>
+        <Text style={styles.missingText}>
+          {loading ? 'Loading…' : 'Sorry, this listing isn’t available.'}
+        </Text>
       </View>
     );
   }
@@ -32,6 +38,33 @@ export default function ListingDetailScreen() {
       `Hi ${listing.business}, I saw your "${listing.title}" on Kasi Market. Is it still available?`,
     );
     Linking.openURL(`https://wa.me/${listing.phone}?text=${text}`);
+  };
+
+  const mixedCurrencyAlert = () =>
+    Alert.alert(
+      'One currency per order',
+      `Your cart is in ${cart.currency}, but this item is priced in ${listing.currency}. Finish or empty your current cart first.`,
+    );
+
+  const addToCart = () => {
+    const result = cart.add(listing);
+    if (!result.ok) {
+      mixedCurrencyAlert();
+      return;
+    }
+    Alert.alert('Added to cart 🛒', `"${listing.title}" is in your cart.`, [
+      { text: 'Keep shopping', style: 'cancel' },
+      { text: 'Go to cart', onPress: () => router.push('/cart') },
+    ]);
+  };
+
+  const buyNow = () => {
+    const result = cart.add(listing);
+    if (!result.ok) {
+      mixedCurrencyAlert();
+      return;
+    }
+    router.push('/cart');
   };
 
   return (
@@ -54,7 +87,7 @@ export default function ListingDetailScreen() {
           ) : null}
 
           <Text style={styles.title}>{listing.title}</Text>
-          <Text style={styles.price}>{formatPrice(listing.price)}</Text>
+          <Text style={styles.price}>{formatMoney(listing.price, listing.currency)}</Text>
 
           <View style={styles.metaRow}>
             <Text style={styles.rating}>★ {listing.rating.toFixed(1)}</Text>
@@ -70,23 +103,40 @@ export default function ListingDetailScreen() {
           <Text style={styles.sectionLabel}>About</Text>
           <Text style={styles.description}>{listing.description}</Text>
 
-          <View style={{ height: 120 }} />
+          <View style={{ height: 200 }} />
         </View>
       </ScrollView>
 
-      {/* Sticky contact bar */}
+      {/* Sticky buy bar */}
       <View style={styles.contactBar}>
-        <SafeAreaView edges={['bottom']} style={styles.contactInner}>
-          <Pressable
-            style={({ pressed }) => [styles.callBtn, pressed && styles.btnPressed]}
-            onPress={call}>
-            <Text style={styles.callText}>📞 Call</Text>
-          </Pressable>
-          <Pressable
-            style={({ pressed }) => [styles.waBtn, pressed && styles.btnPressed]}
-            onPress={whatsapp}>
-            <Text style={styles.waText}>💬 WhatsApp</Text>
-          </Pressable>
+        <SafeAreaView edges={['bottom']}>
+          {/* Buy in-app — this is how Kasi Market earns a service fee */}
+          <View style={styles.buyRow}>
+            <Pressable
+              style={({ pressed }) => [styles.cartBtn, pressed && styles.btnPressed]}
+              onPress={addToCart}>
+              <Text style={styles.cartText}>🛒 Add to cart</Text>
+            </Pressable>
+            <Pressable
+              style={({ pressed }) => [styles.buyBtn, pressed && styles.btnPressed]}
+              onPress={buyNow}>
+              <Text style={styles.buyText}>Buy now · {formatMoney(listing.price, listing.currency)}</Text>
+            </Pressable>
+          </View>
+
+          {/* Or talk to the seller first */}
+          <View style={styles.contactInner}>
+            <Pressable
+              style={({ pressed }) => [styles.callBtn, pressed && styles.btnPressed]}
+              onPress={call}>
+              <Text style={styles.callText}>📞 Call</Text>
+            </Pressable>
+            <Pressable
+              style={({ pressed }) => [styles.waBtn, pressed && styles.btnPressed]}
+              onPress={whatsapp}>
+              <Text style={styles.waText}>💬 WhatsApp</Text>
+            </Pressable>
+          </View>
         </SafeAreaView>
       </View>
     </View>
@@ -139,28 +189,52 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: Brand.border,
   },
-  contactInner: {
+  buyRow: {
     flexDirection: 'row',
     gap: 12,
     paddingHorizontal: 16,
     paddingTop: 12,
   },
-  callBtn: {
+  cartBtn: {
     flex: 1,
-    backgroundColor: Brand.ink,
+    backgroundColor: Brand.primaryLight,
     borderRadius: 14,
     paddingVertical: 14,
     alignItems: 'center',
   },
-  callText: { color: '#fff', fontWeight: '800', fontSize: 15 },
+  cartText: { color: Brand.primaryDark, fontWeight: '800', fontSize: 15 },
+  buyBtn: {
+    flex: 1.4,
+    backgroundColor: Brand.primary,
+    borderRadius: 14,
+    paddingVertical: 14,
+    alignItems: 'center',
+  },
+  buyText: { color: '#fff', fontWeight: '900', fontSize: 15 },
+  contactInner: {
+    flexDirection: 'row',
+    gap: 12,
+    paddingHorizontal: 16,
+    paddingTop: 10,
+  },
+  callBtn: {
+    flex: 1,
+    backgroundColor: Brand.surfaceMuted,
+    borderRadius: 14,
+    paddingVertical: 12,
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: Brand.border,
+  },
+  callText: { color: Brand.ink, fontWeight: '800', fontSize: 14 },
   waBtn: {
     flex: 1,
     backgroundColor: Brand.green,
     borderRadius: 14,
-    paddingVertical: 14,
+    paddingVertical: 12,
     alignItems: 'center',
   },
-  waText: { color: '#fff', fontWeight: '800', fontSize: 15 },
+  waText: { color: '#fff', fontWeight: '800', fontSize: 14 },
   btnPressed: { opacity: 0.85 },
   missing: {
     flex: 1,

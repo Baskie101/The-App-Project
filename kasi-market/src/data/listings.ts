@@ -1,23 +1,29 @@
 /**
- * Sample listings for Kasi Market.
+ * Sample listings for the marketplace — now from sellers around the world.
  *
- * This is "fake" demo data so we can see and feel the app right now.
- * In the next step we replace this with a real database (Supabase) so that
- * real businesses can sign up and post their own listings.
+ * This is the starter ("seed") data so a brand-new app already looks alive.
+ * Real listings that people post are saved in the backend (see src/data/backend)
+ * and shown alongside / instead of these.
  */
+
+import type { CurrencyCode } from '@/constants/currencies';
 
 export type Listing = {
   id: string;
   title: string;
-  price: number; // in Rand
+  price: number;
+  currency: CurrencyCode; // each seller prices in their own money
   category: string;
   business: string;
-  location: string;
+  location: string; // city
+  country: string;
   description: string;
   image: string;
   phone: string; // international format for call + WhatsApp, e.g. 27821234567
   rating: number;
   featured?: boolean;
+  /** True for listings a real user posted (vs. the seed demo data). */
+  userPosted?: boolean;
 };
 
 export const CATEGORIES = [
@@ -27,122 +33,196 @@ export const CATEGORIES = [
   'Beauty',
   'Electronics',
   'Services',
-  'Groceries',
+  'Home',
+  'Crafts',
 ] as const;
 
-// Reliable demo photos (random but stable per id).
+// Reliable demo photos (random but stable per seed).
 const img = (seed: string) => `https://picsum.photos/seed/${seed}/800/600`;
 
-export const LISTINGS: Listing[] = [
+export const SEED_LISTINGS: Listing[] = [
   {
-    id: '1',
-    title: 'Bunny Chow & Kota Combo',
-    price: 45,
-    category: 'Food',
-    business: "Mama Thandi's Kitchen",
-    location: 'Soweto, JHB',
+    id: 'seed-1',
+    title: 'Handmade Leather Tote Bag',
+    price: 89,
+    currency: 'USD',
+    category: 'Fashion',
+    business: 'Brooklyn Leather Co.',
+    location: 'New York, USA',
+    country: 'United States',
     description:
-      'Famous full kota with chips, polony, cheese, egg and our secret sauce. Cooked fresh to order. Feeds one hungry person — or two snackers!',
-    image: img('kota'),
-    phone: '27821112233',
-    rating: 4.8,
-    featured: true,
-  },
-  {
-    id: '2',
-    title: 'Custom Sneakers Cleaning & Restore',
-    price: 120,
-    category: 'Services',
-    business: 'Fresh Kicks Co.',
-    location: 'Tembisa, JHB',
-    description:
-      'We bring your old sneakers back to life. Deep clean, sole whitening and protection spray. Drop-off or we collect in the area.',
-    image: img('sneakers'),
-    phone: '27821112244',
+      'Full-grain leather tote, hand-stitched and built to last a lifetime. Fits a 15" laptop. Ships worldwide in 3–5 days.',
+    image: img('totebag'),
+    phone: '12025550143',
     rating: 4.9,
     featured: true,
   },
   {
-    id: '3',
-    title: 'Ladies Summer Dresses',
-    price: 250,
+    id: 'seed-2',
+    title: 'Ankara Print Maxi Dress',
+    price: 18500,
+    currency: 'NGN',
     category: 'Fashion',
-    business: "Lerato's Boutique",
-    location: 'Mamelodi, PTA',
+    business: 'Lagos Threads',
+    location: 'Lagos, Nigeria',
+    country: 'Nigeria',
     description:
-      'Trendy summer dresses, sizes S–XXL. New stock every week. Cash or transfer. Delivery available in Pretoria.',
-    image: img('dress'),
-    phone: '27821112255',
-    rating: 4.6,
+      'Vibrant Ankara maxi dress, tailored to fit. Custom sizes available — message us your measurements. Bold, beautiful, one of a kind.',
+    image: img('ankara'),
+    phone: '2348012345678',
+    rating: 4.8,
+    featured: true,
   },
   {
-    id: '4',
-    title: 'Gel Nails & Lashes',
-    price: 180,
+    id: 'seed-3',
+    title: 'Single-Origin Coffee Beans (1kg)',
+    price: 24.5,
+    currency: 'EUR',
+    category: 'Food',
+    business: 'Berlin Roastery',
+    location: 'Berlin, Germany',
+    country: 'Germany',
+    description:
+      'Freshly roasted Ethiopian beans, notes of blueberry and dark chocolate. Roasted to order, shipped within 24 hours.',
+    image: img('coffee'),
+    phone: '4915123456789',
+    rating: 4.7,
+  },
+  {
+    id: 'seed-4',
+    title: 'Gel Nails & Lash Set',
+    price: 350,
+    currency: 'ZAR',
     category: 'Beauty',
     business: 'Glow by Naledi',
-    location: 'Khayelitsha, CPT',
+    location: 'Cape Town, South Africa',
+    country: 'South Africa',
     description:
-      'Professional gel overlays, acrylics and classic lash sets. Home studio, clean and comfortable. Book your slot on WhatsApp.',
+      'Professional gel overlays, acrylics and classic lash sets. Clean home studio. Book your slot on WhatsApp.',
     image: img('nails'),
     phone: '27821112266',
     rating: 5.0,
     featured: true,
   },
   {
-    id: '5',
-    title: 'Used iPhone 11 (64GB)',
-    price: 3500,
+    id: 'seed-5',
+    title: 'Refurbished iPhone 13 (128GB)',
+    price: 32999,
+    currency: 'INR',
     category: 'Electronics',
-    business: 'TechPlug SA',
-    location: 'Durban CBD',
+    business: 'Mumbai Mobiles',
+    location: 'Mumbai, India',
+    country: 'India',
     description:
-      'iPhone 11 in great condition, battery health 87%. Comes with charger and a free case. Test before you pay. No scammers.',
-    image: img('iphone'),
-    phone: '27821112277',
+      'Certified refurbished iPhone 13, battery health 90%+. 6-month warranty. Cash on delivery available in Mumbai.',
+    image: img('iphone13'),
+    phone: '919812345678',
     rating: 4.4,
   },
   {
-    id: '6',
-    title: 'Fresh Veggie Boxes',
-    price: 90,
-    category: 'Groceries',
-    business: "Bra Sipho's Produce",
-    location: 'Alexandra, JHB',
+    id: 'seed-6',
+    title: 'Hand-Woven Rattan Basket',
+    price: 1250,
+    currency: 'PHP',
+    category: 'Home',
+    business: 'Cebu Weavers',
+    location: 'Cebu, Philippines',
+    country: 'Philippines',
     description:
-      'Weekly veggie box: potatoes, onions, tomatoes, spinach, carrots and more. Straight from the market to your door.',
-    image: img('veggies'),
-    phone: '27821112288',
-    rating: 4.7,
-  },
-  {
-    id: '7',
-    title: 'Braids, Cornrows & Weaves',
-    price: 350,
-    category: 'Beauty',
-    business: 'Zama Hair Studio',
-    location: 'Umlazi, DBN',
-    description:
-      'All styles done with care — knotless braids, cornrows, weaves and wig installs. Hair sold separately or bring your own.',
-    image: img('braids'),
-    phone: '27821112299',
+      'Eco-friendly rattan storage basket, woven by local artisans. Perfect for plants, laundry or décor. Supports a women’s co-op.',
+    image: img('basket'),
+    phone: '639171234567',
     rating: 4.9,
   },
   {
-    id: '8',
-    title: 'Vetkoek & Mince (6 pack)',
-    price: 60,
-    category: 'Food',
-    business: "Gogo's Treats",
-    location: 'Katlehong, JHB',
+    id: 'seed-7',
+    title: 'Custom Sneaker Cleaning & Restore',
+    price: 25,
+    currency: 'GBP',
+    category: 'Services',
+    business: 'Fresh Kicks London',
+    location: 'London, UK',
+    country: 'United Kingdom',
     description:
-      'Soft homemade vetkoek filled with savoury mince. Perfect for the family or to resell. Order a day in advance for big batches.',
-    image: img('vetkoek'),
-    phone: '27821113300',
+      'We bring tired sneakers back to life — deep clean, sole whitening and protection. Drop-off or local collection.',
+    image: img('sneakers'),
+    phone: '447700900123',
+    rating: 4.9,
+    featured: true,
+  },
+  {
+    id: 'seed-8',
+    title: 'Beaded Maasai Bracelets (Set of 5)',
+    price: 1800,
+    currency: 'KES',
+    category: 'Crafts',
+    business: 'Nairobi Beadworks',
+    location: 'Nairobi, Kenya',
+    country: 'Kenya',
+    description:
+      'Hand-beaded bracelets made by Maasai artisans. Bright traditional patterns. Every purchase supports the community.',
+    image: img('beads'),
+    phone: '254712345678',
+    rating: 4.8,
+  },
+  {
+    id: 'seed-9',
+    title: 'Artisan Sourdough Loaf',
+    price: 9,
+    currency: 'CAD',
+    category: 'Food',
+    business: 'Toronto Bake House',
+    location: 'Toronto, Canada',
+    country: 'Canada',
+    description:
+      'Naturally leavened sourdough, 48-hour ferment, crackly crust. Baked fresh daily. Local pickup or same-day delivery.',
+    image: img('sourdough'),
+    phone: '14165550198',
+    rating: 4.7,
+  },
+  {
+    id: 'seed-10',
+    title: 'Handmade Soy Candles (3-pack)',
+    price: 39,
+    currency: 'AUD',
+    category: 'Home',
+    business: 'Byron Bay Candles',
+    location: 'Byron Bay, Australia',
+    country: 'Australia',
+    description:
+      'Natural soy wax candles with essential oils. Clean burn, 40+ hours each. Gift-boxed and ready to ship.',
+    image: img('candles'),
+    phone: '61412345678',
+    rating: 4.9,
+  },
+  {
+    id: 'seed-11',
+    title: 'Açaí Bowl Meal Kit',
+    price: 49.9,
+    currency: 'BRL',
+    category: 'Food',
+    business: 'Rio Açaí',
+    location: 'Rio de Janeiro, Brazil',
+    country: 'Brazil',
+    description:
+      'Make café-quality açaí bowls at home. Frozen pulp, granola and toppings for 6 servings. Delivered chilled.',
+    image: img('acai'),
+    phone: '5521987654321',
+    rating: 4.6,
+  },
+  {
+    id: 'seed-12',
+    title: 'Kente Cloth Throw Pillow',
+    price: 180,
+    currency: 'GHS',
+    category: 'Crafts',
+    business: 'Accra Home Crafts',
+    location: 'Accra, Ghana',
+    country: 'Ghana',
+    description:
+      'Authentic Kente-woven throw pillow cover. Adds warmth and colour to any room. Handmade by Ghanaian weavers.',
+    image: img('kente'),
+    phone: '233241234567',
     rating: 4.8,
   },
 ];
-
-export function getListing(id: string): Listing | undefined {
-  return LISTINGS.find((l) => l.id === id);
-}

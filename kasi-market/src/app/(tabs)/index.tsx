@@ -1,7 +1,9 @@
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import {
+  ActivityIndicator,
   Pressable,
+  RefreshControl,
   ScrollView,
   StyleSheet,
   Text,
@@ -12,26 +14,39 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ListingCard } from '@/components/listing-card';
 import { Brand } from '@/constants/theme';
-import { CATEGORIES, LISTINGS } from '@/data/listings';
+import { useCart } from '@/context/cart';
+import { useListings } from '@/context/listings';
+import { CATEGORIES } from '@/data/listings';
 
 export default function HomeScreen() {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<string>('All');
+  const [refreshing, setRefreshing] = useState(false);
+  const cart = useCart();
+  const { listings, loading, refresh } = useListings();
+
+  const onRefresh = async () => {
+    setRefreshing(true);
+    await refresh();
+    setRefreshing(false);
+  };
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return LISTINGS.filter((l) => {
+    return listings.filter((l) => {
       const matchesCategory = category === 'All' || l.category === category;
       const matchesQuery =
         q === '' ||
         l.title.toLowerCase().includes(q) ||
         l.business.toLowerCase().includes(q) ||
+        l.location.toLowerCase().includes(q) ||
+        l.country.toLowerCase().includes(q) ||
         l.category.toLowerCase().includes(q);
       return matchesCategory && matchesQuery;
     });
-  }, [query, category]);
+  }, [listings, query, category]);
 
-  const featured = useMemo(() => LISTINGS.filter((l) => l.featured), []);
+  const featured = useMemo(() => listings.filter((l) => l.featured), [listings]);
 
   return (
     <View style={styles.screen}>
@@ -41,12 +56,22 @@ export default function HomeScreen() {
           <View style={styles.headerRow}>
             <View style={{ flex: 1 }}>
               <Text style={styles.logo}>Kasi Market</Text>
-              <Text style={styles.tagline}>Shop local. Support the hustle.</Text>
+              <Text style={styles.tagline}>Buy & sell — anywhere in the world.</Text>
             </View>
             <Pressable
               style={({ pressed }) => [styles.sellBtn, pressed && { opacity: 0.85 }]}
               onPress={() => router.push('/sell')}>
               <Text style={styles.sellBtnText}>＋ Sell</Text>
+            </Pressable>
+            <Pressable
+              style={({ pressed }) => [styles.cartBtn, pressed && { opacity: 0.85 }]}
+              onPress={() => router.push('/cart')}>
+              <Text style={styles.cartIcon}>🛒</Text>
+              {cart.count > 0 ? (
+                <View style={styles.badge}>
+                  <Text style={styles.badgeText}>{cart.count}</Text>
+                </View>
+              ) : null}
             </Pressable>
           </View>
 
@@ -63,7 +88,10 @@ export default function HomeScreen() {
 
       <ScrollView
         contentContainerStyle={styles.body}
-        showsVerticalScrollIndicator={false}>
+        showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={Brand.primary} />
+        }>
         {/* Category chips */}
         <ScrollView
           horizontal
@@ -107,7 +135,9 @@ export default function HomeScreen() {
           {query !== '' ? ` · “${query}”` : ''}
         </Text>
 
-        {results.length === 0 ? (
+        {loading && results.length === 0 ? (
+          <ActivityIndicator style={{ marginTop: 24 }} color={Brand.primary} />
+        ) : results.length === 0 ? (
           <Text style={styles.empty}>
             No listings found. Try another word or category.
           </Text>
@@ -166,6 +196,36 @@ const styles = StyleSheet.create({
     color: Brand.primary,
     fontWeight: '800',
     fontSize: 14,
+  },
+  cartBtn: {
+    backgroundColor: '#fff',
+    width: 40,
+    height: 40,
+    borderRadius: 999,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  cartIcon: {
+    fontSize: 18,
+  },
+  badge: {
+    position: 'absolute',
+    top: -4,
+    right: -4,
+    backgroundColor: Brand.green,
+    minWidth: 20,
+    height: 20,
+    borderRadius: 999,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 5,
+    borderWidth: 2,
+    borderColor: Brand.primary,
+  },
+  badgeText: {
+    color: '#fff',
+    fontSize: 11,
+    fontWeight: '900',
   },
   search: {
     marginTop: 12,

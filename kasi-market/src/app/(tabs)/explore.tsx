@@ -4,7 +4,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ListingCard } from '@/components/listing-card';
 import { Brand } from '@/constants/theme';
-import { CATEGORIES, LISTINGS } from '@/data/listings';
+import { useListings } from '@/context/listings';
+import { CATEGORIES } from '@/data/listings';
 
 const ICONS: Record<string, string> = {
   All: '🛍️',
@@ -13,26 +14,28 @@ const ICONS: Record<string, string> = {
   Beauty: '💅',
   Electronics: '📱',
   Services: '🛠️',
-  Groceries: '🥬',
+  Home: '🏠',
+  Crafts: '🧶',
 };
 
 export default function CategoriesScreen() {
   const [category, setCategory] = useState<string>('All');
+  const { listings } = useListings();
 
   const counts = useMemo(() => {
     const map: Record<string, number> = {};
     for (const c of CATEGORIES) {
-      map[c] = c === 'All' ? LISTINGS.length : LISTINGS.filter((l) => l.category === c).length;
+      map[c] = c === 'All' ? listings.length : listings.filter((l) => l.category === c).length;
     }
     return map;
-  }, []);
+  }, [listings]);
 
   const results = useMemo(
     () =>
       category === 'All'
-        ? LISTINGS
-        : LISTINGS.filter((l) => l.category === category),
-    [category],
+        ? listings
+        : listings.filter((l) => l.category === category),
+    [listings, category],
   );
 
   return (

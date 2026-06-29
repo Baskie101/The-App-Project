@@ -2,13 +2,9 @@ import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { formatMoney } from '@/constants/currencies';
 import { Brand } from '@/constants/theme';
 import type { Listing } from '@/data/listings';
-
-/** Show a price the kasi way: R45, R3 500, etc. */
-export function formatPrice(n: number) {
-  return 'R' + n.toLocaleString('en-ZA');
-}
 
 export function ListingCard({ listing }: { listing: Listing }) {
   return (
@@ -35,7 +31,7 @@ export function ListingCard({ listing }: { listing: Listing }) {
         <Text style={styles.title} numberOfLines={1}>
           {listing.title}
         </Text>
-        <Text style={styles.price}>{formatPrice(listing.price)}</Text>
+        <Text style={styles.price}>{formatMoney(listing.price, listing.currency)}</Text>
         <Text style={styles.business} numberOfLines={1}>
           {listing.business}
         </Text>

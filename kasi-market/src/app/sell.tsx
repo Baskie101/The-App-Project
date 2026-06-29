@@ -12,33 +12,85 @@ import {
   View,
 } from 'react-native';
 
+import {
+  CURRENCY_LIST,
+  DEFAULT_CURRENCY,
+  type CurrencyCode,
+} from '@/constants/currencies';
 import { Brand } from '@/constants/theme';
+import { useListings } from '@/context/listings';
 import { CATEGORIES } from '@/data/listings';
 
 const PICKABLE = CATEGORIES.filter((c) => c !== 'All');
 
 export default function SellScreen() {
+  const { addListing, source } = useListings();
+
   const [business, setBusiness] = useState('');
   const [title, setTitle] = useState('');
   const [price, setPrice] = useState('');
+  const [currency, setCurrency] = useState<CurrencyCode>(DEFAULT_CURRENCY);
   const [category, setCategory] = useState('');
   const [location, setLocation] = useState('');
+  const [country, setCountry] = useState('');
   const [phone, setPhone] = useState('');
   const [description, setDescription] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
+  const priceValue = parseFloat(price.replace(',', '.'));
   const canSubmit =
-    business.trim() && title.trim() && price.trim() && category && phone.trim();
+    !!business.trim() &&
+    !!title.trim() &&
+    !!price.trim() &&
+    !Number.isNaN(priceValue) &&
+    priceValue > 0 &&
+    !!category &&
+    !!country.trim() &&
+    !!phone.trim();
 
-  const submit = () => {
-    if (!canSubmit) {
-      Alert.alert('Almost there!', 'Please fill in the required fields marked with *.');
+  const submit = async () => {
+    if (!canSubmit || submitting) {
+      Alert.alert('Almost there!', 'Please fill in the fields marked with *.');
       return;
     }
-    Alert.alert(
-      'Listing ready! 🎉',
-      `"${title}" by ${business} looks great.\n\nRight now this is a preview. Next step we connect the database so your listing goes live for real customers to see.`,
-      [{ text: 'Got it', onPress: () => router.back() }],
-    );
+    setSubmitting(true);
+    try {
+      const created = await addListing({
+        business: business.trim(),
+        title: title.trim(),
+        price: priceValue,
+        currency,
+        category,
+        location: location.trim() || country.trim(),
+        country: country.trim(),
+        phone: phone.trim(),
+        description: description.trim(),
+      });
+
+      const where =
+        source === 'supabase'
+          ? 'It’s now live for shoppers worldwide.'
+          : 'It’s saved on this device and now showing in the app.';
+
+      Alert.alert('Listing posted! 🎉', `"${created.title}" is up. ${where}`, [
+        {
+          text: 'View it',
+          onPress: () =>
+            router.replace({
+              pathname: '/listing/[id]',
+              params: { id: created.id },
+            }),
+        },
+        { text: 'Done', style: 'cancel', onPress: () => router.back() },
+      ]);
+    } catch (e) {
+      Alert.alert(
+        'Could not post',
+        e instanceof Error ? e.message : 'Something went wrong. Please try again.',
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -49,15 +101,15 @@ export default function SellScreen() {
         contentContainerStyle={styles.body}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}>
-        <Text style={styles.heading}>List your business</Text>
+        <Text style={styles.heading}>List your product</Text>
         <Text style={styles.sub}>
-          Show the whole kasi what you’re selling. It’s free to post.
+          Sell to buyers around the world. It’s free to post.
         </Text>
 
-        <Field label="Business name *">
+        <Field label="Business / seller name *">
           <TextInput
             style={styles.input}
-            placeholder="e.g. Mama Thandi's Kitchen"
+            placeholder="e.g. Brooklyn Leather Co."
             placeholderTextColor="#9aa0a6"
             value={business}
             onChangeText={setBusiness}
@@ -67,22 +119,40 @@ export default function SellScreen() {
         <Field label="What are you selling? *">
           <TextInput
             style={styles.input}
-            placeholder="e.g. Full Kota Combo"
+            placeholder="e.g. Handmade Leather Tote Bag"
             placeholderTextColor="#9aa0a6"
             value={title}
             onChangeText={setTitle}
           />
         </Field>
 
-        <Field label="Price (R) *">
+        <Field label="Price *">
           <TextInput
             style={styles.input}
-            placeholder="e.g. 45"
+            placeholder="e.g. 89"
             placeholderTextColor="#9aa0a6"
-            keyboardType="numeric"
+            keyboardType="decimal-pad"
             value={price}
             onChangeText={setPrice}
           />
+        </Field>
+
+        <Field label="Currency *">
+          <View style={styles.chips}>
+            {CURRENCY_LIST.map((c) => {
+              const active = c.code === currency;
+              return (
+                <Pressable
+                  key={c.code}
+                  onPress={() => setCurrency(c.code)}
+                  style={[styles.chip, active && styles.chipActive]}>
+                  <Text style={[styles.chipText, active && styles.chipTextActive]}>
+                    {c.flag} {c.code}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </View>
         </Field>
 
         <Field label="Category *">
@@ -103,20 +173,30 @@ export default function SellScreen() {
           </View>
         </Field>
 
-        <Field label="Location">
+        <Field label="City">
           <TextInput
             style={styles.input}
-            placeholder="e.g. Soweto, JHB"
+            placeholder="e.g. New York"
             placeholderTextColor="#9aa0a6"
             value={location}
             onChangeText={setLocation}
           />
         </Field>
 
-        <Field label="WhatsApp / Phone number *">
+        <Field label="Country *">
           <TextInput
             style={styles.input}
-            placeholder="e.g. 0821234567"
+            placeholder="e.g. United States"
+            placeholderTextColor="#9aa0a6"
+            value={country}
+            onChangeText={setCountry}
+          />
+        </Field>
+
+        <Field label="WhatsApp / Phone (with country code) *">
+          <TextInput
+            style={styles.input}
+            placeholder="e.g. 12025550143"
             placeholderTextColor="#9aa0a6"
             keyboardType="phone-pad"
             value={phone}
@@ -127,7 +207,7 @@ export default function SellScreen() {
         <Field label="Description">
           <TextInput
             style={[styles.input, styles.textarea]}
-            placeholder="Tell customers what makes it great…"
+            placeholder="Tell buyers what makes it great…"
             placeholderTextColor="#9aa0a6"
             multiline
             value={description}
@@ -138,11 +218,13 @@ export default function SellScreen() {
         <Pressable
           style={({ pressed }) => [
             styles.submit,
-            !canSubmit && styles.submitDisabled,
-            pressed && canSubmit && { opacity: 0.85 },
+            (!canSubmit || submitting) && styles.submitDisabled,
+            pressed && canSubmit && !submitting && { opacity: 0.85 },
           ]}
           onPress={submit}>
-          <Text style={styles.submitText}>Post my listing</Text>
+          <Text style={styles.submitText}>
+            {submitting ? 'Posting…' : 'Post my listing'}
+          </Text>
         </Pressable>
 
         <View style={{ height: 40 }} />
