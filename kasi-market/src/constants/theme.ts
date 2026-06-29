@@ -26,6 +26,24 @@ export const Colors = {
 
 export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
 
+/**
+ * Kasi Market brand palette — the colors that make the app feel like KM.
+ * Energetic orange = markets, hustle, warmth. Green = "go", success, money.
+ */
+export const Brand = {
+  primary: '#FF6B00', // Kasi orange
+  primaryDark: '#E25C00',
+  primaryLight: '#FFE5D0',
+  green: '#00A86B', // success / WhatsApp-ish
+  greenDark: '#019B66',
+  ink: '#1A1A1A', // near-black text
+  inkSoft: '#6B7280', // secondary text
+  surface: '#FFFFFF',
+  surfaceMuted: '#F4F5F7',
+  border: '#E6E8EB',
+  star: '#FFB400',
+} as const;
+
 export const Fonts = Platform.select({
   ios: {
     /** iOS `UIFontDescriptorSystemDesignDefault` */
