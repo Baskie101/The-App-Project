@@ -178,7 +178,7 @@ const styles = StyleSheet.create({
   stepBtn: { width: 30, height: 30, alignItems: 'center', justifyContent: 'center' },
   stepText: { fontSize: 16, fontWeight: '900', color: Brand.ink },
   qty: { minWidth: 22, textAlign: 'center', fontSize: 14, fontWeight: '800', color: Brand.ink },
-  remove: { fontSize: 12, color: '#C0392B', fontWeight: '700' },
+  remove: { fontSize: 12, color: '#F87171', fontWeight: '700' },
 
   summary: {
     backgroundColor: Brand.surface,
@@ -210,7 +210,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundColor: '#fff',
+    backgroundColor: Brand.surface,
     borderTopWidth: 1,
     borderTopColor: Brand.border,
   },
@@ -228,6 +228,11 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     paddingVertical: 14,
     paddingHorizontal: 28,
+    shadowColor: Brand.glow,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.5,
+    shadowRadius: 12,
+    elevation: 8,
   },
   checkoutText: { color: '#fff', fontWeight: '900', fontSize: 16 },
 

@@ -15,12 +15,14 @@ export const Colors = {
     backgroundSelected: '#E0E1E6',
     textSecondary: '#60646C',
   },
+  // Kasi Market runs a single, premium dark identity — black & purple —
+  // so these dark tokens double as the app's default look on every device.
   dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
+    text: '#F4F1FB',
+    background: '#0B0713',
+    backgroundElement: '#17102A',
+    backgroundSelected: '#241A3D',
+    textSecondary: '#A99FC0',
   },
 } as const;
 
@@ -28,20 +30,22 @@ export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
 
 /**
  * Kasi Market brand palette — the colors that make the app feel like KM.
- * Energetic orange = markets, hustle, warmth. Green = "go", success, money.
+ * A premium black-and-purple identity: deep, near-black surfaces with a
+ * vivid violet that carries energy, hustle and a high-end, night-market feel.
  */
 export const Brand = {
-  primary: '#FF6B00', // Kasi orange
-  primaryDark: '#E25C00',
-  primaryLight: '#FFE5D0',
-  green: '#00A86B', // success / WhatsApp-ish
-  greenDark: '#019B66',
-  ink: '#1A1A1A', // near-black text
-  inkSoft: '#6B7280', // secondary text
-  surface: '#FFFFFF',
-  surfaceMuted: '#F4F5F7',
-  border: '#E6E8EB',
-  star: '#FFB400',
+  primary: '#B96BFF', // bright vivid violet — buttons, prices, accents
+  primaryDark: '#7C3AED', // brighter royal purple — headers & hero surfaces
+  primaryLight: '#32245A', // soft purple tint for fills on dark
+  green: '#22C55E', // success / WhatsApp / money
+  greenDark: '#16A34A',
+  ink: '#F4F1FB', // near-white text (a whisper of lavender)
+  inkSoft: '#A99FC0', // muted lavender-grey secondary text
+  surface: '#17102A', // cards & panels — lifted above the background
+  surfaceMuted: '#0B0713', // app background — the deepest black-purple
+  border: '#2C2247', // subtle purple hairline borders
+  star: '#FBBF24', // warm gold for ratings
+  glow: '#B96BFF', // shadow/glow accent
 } as const;
 
 export const Fonts = Platform.select({

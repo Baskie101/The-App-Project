@@ -1,5 +1,5 @@
 import { Image } from 'expo-image';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Dimensions, StyleSheet, View } from 'react-native';
 import Animated, { Easing, Keyframe } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
@@ -9,6 +9,14 @@ const DURATION = 600;
 
 export function AnimatedSplashOverlay() {
   const [visible, setVisible] = useState(true);
+
+  // Safety net: even if the animation's finished-callback never fires (it can
+  // hang on web / fast refresh), force the splash away shortly after it should
+  // have finished — so it can never get stuck on top and block taps.
+  useEffect(() => {
+    const t = setTimeout(() => setVisible(false), DURATION + 400);
+    return () => clearTimeout(t);
+  }, []);
 
   if (!visible) return null;
 
@@ -33,6 +41,8 @@ export function AnimatedSplashOverlay() {
 
   return (
     <Animated.View
+      // A decorative splash must never swallow the user's taps.
+      pointerEvents="none"
       entering={splashKeyframe.duration(DURATION).withCallback((finished) => {
         'worklet';
         if (finished) {

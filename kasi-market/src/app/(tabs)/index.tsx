@@ -12,8 +12,11 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { CurrencySwitcher } from '@/components/currency-switcher';
+import { FeaturedCarousel } from '@/components/featured-carousel';
 import { ListingCard } from '@/components/listing-card';
 import { Brand } from '@/constants/theme';
+import { useAuth } from '@/context/auth';
 import { useCart } from '@/context/cart';
 import { useListings } from '@/context/listings';
 import { CATEGORIES } from '@/data/listings';
@@ -23,6 +26,7 @@ export default function HomeScreen() {
   const [category, setCategory] = useState<string>('All');
   const [refreshing, setRefreshing] = useState(false);
   const cart = useCart();
+  const { user } = useAuth();
   const { listings, loading, refresh } = useListings();
 
   const onRefresh = async () => {
@@ -58,6 +62,13 @@ export default function HomeScreen() {
               <Text style={styles.logo}>Kasi Market</Text>
               <Text style={styles.tagline}>Buy & sell — anywhere in the world.</Text>
             </View>
+            <CurrencySwitcher />
+            <Pressable
+              style={({ pressed }) => [styles.iconBtn, pressed && { opacity: 0.85 }]}
+              onPress={() => router.push('/account')}>
+              <Text style={styles.cartIcon}>👤</Text>
+              {user ? <View style={styles.onlineDot} /> : null}
+            </Pressable>
             <Pressable
               style={({ pressed }) => [styles.sellBtn, pressed && { opacity: 0.85 }]}
               onPress={() => router.push('/sell')}>
@@ -116,16 +127,7 @@ export default function HomeScreen() {
         {query === '' && category === 'All' && (
           <>
             <Text style={styles.sectionTitle}>⭐ Featured this week</Text>
-            <ScrollView
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              contentContainerStyle={styles.featuredRow}>
-              {featured.map((l) => (
-                <View key={l.id} style={styles.featuredItem}>
-                  <ListingCard listing={l} />
-                </View>
-              ))}
-            </ScrollView>
+            <FeaturedCarousel listings={featured} />
           </>
         )}
 
@@ -163,11 +165,16 @@ const styles = StyleSheet.create({
     backgroundColor: Brand.surfaceMuted,
   },
   header: {
-    backgroundColor: Brand.primary,
+    backgroundColor: Brand.primaryDark,
     paddingHorizontal: 16,
-    paddingBottom: 14,
-    borderBottomLeftRadius: 20,
-    borderBottomRightRadius: 20,
+    paddingBottom: 16,
+    borderBottomLeftRadius: 24,
+    borderBottomRightRadius: 24,
+    shadowColor: Brand.glow,
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.45,
+    shadowRadius: 16,
+    elevation: 12,
   },
   headerRow: {
     flexDirection: 'row',
@@ -183,7 +190,7 @@ const styles = StyleSheet.create({
   },
   tagline: {
     fontSize: 12,
-    color: '#FFE5D0',
+    color: '#E9D5FF',
     fontWeight: '600',
   },
   sellBtn: {
@@ -204,6 +211,25 @@ const styles = StyleSheet.create({
     borderRadius: 999,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  iconBtn: {
+    backgroundColor: '#fff',
+    width: 40,
+    height: 40,
+    borderRadius: 999,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  onlineDot: {
+    position: 'absolute',
+    top: 1,
+    right: 1,
+    width: 12,
+    height: 12,
+    borderRadius: 999,
+    backgroundColor: Brand.green,
+    borderWidth: 2,
+    borderColor: Brand.primaryDark,
   },
   cartIcon: {
     fontSize: 18,
@@ -229,12 +255,14 @@ const styles = StyleSheet.create({
   },
   search: {
     marginTop: 12,
-    backgroundColor: '#fff',
-    borderRadius: 12,
+    backgroundColor: 'rgba(11, 7, 19, 0.55)',
+    borderRadius: 14,
     paddingHorizontal: 14,
-    paddingVertical: 10,
+    paddingVertical: 11,
     fontSize: 14,
-    color: Brand.ink,
+    color: '#ffffff',
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.15)',
   },
   body: {
     paddingTop: 14,
@@ -246,14 +274,14 @@ const styles = StyleSheet.create({
   chip: {
     paddingHorizontal: 14,
     paddingVertical: 8,
-    backgroundColor: '#fff',
+    backgroundColor: Brand.surface,
     borderRadius: 999,
     borderWidth: 1,
     borderColor: Brand.border,
   },
   chipActive: {
-    backgroundColor: Brand.ink,
-    borderColor: Brand.ink,
+    backgroundColor: Brand.primary,
+    borderColor: Brand.primary,
   },
   chipText: {
     fontSize: 13,
@@ -270,13 +298,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     marginTop: 18,
     marginBottom: 10,
-  },
-  featuredRow: {
-    paddingHorizontal: 16,
-    gap: 12,
-  },
-  featuredItem: {
-    width: 230,
   },
   grid: {
     paddingHorizontal: 16,

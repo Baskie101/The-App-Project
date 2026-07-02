@@ -46,6 +46,60 @@ export const CURRENCIES: Record<CurrencyCode, Currency> = {
   CAD: { code: 'CAD', symbol: 'C$', locale: 'en-CA', name: 'Canadian Dollar', flag: '🇨🇦' },
 };
 
+/**
+ * 💱 Approximate exchange rates, expressed as "how many of this currency = 1 USD".
+ *
+ * These are ROUGH, fixed rates so shoppers can see prices in their own money while
+ * browsing. They are NOT live market rates. Later we can swap this table for a live
+ * feed (e.g. a daily rates API) without changing any screen — just update these
+ * numbers or replace `RATES_PER_USD` with fetched values.
+ */
+export const RATES_PER_USD: Record<CurrencyCode, number> = {
+  USD: 1,
+  EUR: 0.92,
+  GBP: 0.79,
+  ZAR: 18.5,
+  NGN: 1550,
+  KES: 130,
+  GHS: 15,
+  INR: 83,
+  BRL: 5.4,
+  PHP: 57,
+  AUD: 1.52,
+  CAD: 1.37,
+};
+
+/**
+ * Convert an amount from one currency into another using the rough rates above.
+ * e.g. convertMoney(350, 'ZAR', 'USD') -> ~18.9 (350 Rand ≈ 19 dollars)
+ */
+export function convertMoney(
+  amount: number,
+  from: CurrencyCode,
+  to: CurrencyCode,
+): number {
+  if (from === to) return amount;
+  const fromRate = RATES_PER_USD[from] ?? 1;
+  const toRate = RATES_PER_USD[to] ?? 1;
+  // Take it to USD first, then into the target currency.
+  return (amount / fromRate) * toRate;
+}
+
+/**
+ * Convert AND format in one step, for showing a seller's price in the shopper's
+ * chosen currency. Returns something like "≈ $19" when the currencies differ, or
+ * the exact "R350" when they're the same (no estimate needed).
+ */
+export function formatMoneyIn(
+  amount: number,
+  from: CurrencyCode,
+  displayIn: CurrencyCode,
+): string {
+  if (from === displayIn) return formatMoney(amount, from);
+  const converted = convertMoney(amount, from, displayIn);
+  return `≈ ${formatMoney(converted, displayIn)}`;
+}
+
 /** The list, as an array, for pickers. */
 export const CURRENCY_LIST: Currency[] = Object.values(CURRENCIES);
 

@@ -14,6 +14,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { formatMoney } from '@/constants/currencies';
 import { Brand } from '@/constants/theme';
 import { useCart } from '@/context/cart';
+import { useCurrency } from '@/context/currency';
 import { useListings } from '@/context/listings';
 
 export default function ListingDetailScreen() {
@@ -21,6 +22,7 @@ export default function ListingDetailScreen() {
   const { getById, loading } = useListings();
   const listing = getById(id);
   const cart = useCart();
+  const { code: displayCode, display } = useCurrency();
 
   if (!listing) {
     return (
@@ -87,7 +89,13 @@ export default function ListingDetailScreen() {
           ) : null}
 
           <Text style={styles.title}>{listing.title}</Text>
-          <Text style={styles.price}>{formatMoney(listing.price, listing.currency)}</Text>
+          <Text style={styles.price}>{display(listing.price, listing.currency)}</Text>
+          {displayCode !== listing.currency ? (
+            <Text style={styles.priceNote}>
+              Seller charges {formatMoney(listing.price, listing.currency)} ·
+              converted for you
+            </Text>
+          ) : null}
 
           <View style={styles.metaRow}>
             <Text style={styles.rating}>★ {listing.rating.toFixed(1)}</Text>
@@ -158,6 +166,7 @@ const styles = StyleSheet.create({
   badgeText: { color: '#fff', fontSize: 12, fontWeight: '700' },
   title: { fontSize: 22, fontWeight: '900', color: Brand.ink },
   price: { fontSize: 24, fontWeight: '900', color: Brand.primary, marginTop: 4 },
+  priceNote: { fontSize: 12, color: Brand.inkSoft, marginTop: 2 },
   metaRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 6 },
   rating: { fontSize: 14, fontWeight: '800', color: Brand.star },
   dot: { color: Brand.inkSoft },
@@ -185,7 +194,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundColor: '#fff',
+    backgroundColor: Brand.surface,
     borderTopWidth: 1,
     borderTopColor: Brand.border,
   },
@@ -201,14 +210,21 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     paddingVertical: 14,
     alignItems: 'center',
+    borderWidth: 1,
+    borderColor: Brand.primary,
   },
-  cartText: { color: Brand.primaryDark, fontWeight: '800', fontSize: 15 },
+  cartText: { color: '#D8B4FE', fontWeight: '800', fontSize: 15 },
   buyBtn: {
     flex: 1.4,
     backgroundColor: Brand.primary,
     borderRadius: 14,
     paddingVertical: 14,
     alignItems: 'center',
+    shadowColor: Brand.glow,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.5,
+    shadowRadius: 12,
+    elevation: 8,
   },
   buyText: { color: '#fff', fontWeight: '900', fontSize: 15 },
   contactInner: {
