@@ -18,6 +18,7 @@ import { CurrencySwitcher } from '@/components/currency-switcher';
 import { FeaturedCarousel } from '@/components/featured-carousel';
 import { ListingCard } from '@/components/listing-card';
 import { RoleToggle } from '@/components/role-toggle';
+import { ServiceShortcuts } from '@/components/service-shortcuts';
 import { usePalette, type Palette } from '@/context/theme';
 import { useAuth } from '@/context/auth';
 import { useListings } from '@/context/listings';
@@ -69,7 +70,14 @@ export default function HomeScreen() {
           <View style={styles.headerRow}>
             <View style={styles.brandLockup}>
               <BrandMark size={40} />
-              <BrandWordmark size={16} colorA="#FFFFFF" colorB="#E9D5FF" gap={8} />
+              <BrandWordmark
+                size={16}
+                colorA="#FFFFFF"
+                colorB="#E9D5FF"
+                gap={8}
+                sideRule
+                ruleColor="#000000"
+              />
             </View>
             <CurrencySwitcher />
             <Pressable
@@ -77,11 +85,6 @@ export default function HomeScreen() {
               onPress={() => router.push('/account')}>
               <Text style={styles.cartIcon}>👤</Text>
               {user ? <View style={styles.onlineDot} /> : null}
-            </Pressable>
-            <Pressable
-              style={({ pressed }) => [styles.sellBtn, pressed && { opacity: 0.85 }]}
-              onPress={() => router.push('/sell')}>
-              <Text style={styles.sellBtnText}>＋ Sell</Text>
             </Pressable>
           </View>
 
@@ -124,9 +127,12 @@ export default function HomeScreen() {
           })}
         </ScrollView>
 
-        {/* Featured (only when not searching/filtering) */}
+        {/* More ways to trade + Featured (only when not searching/filtering) */}
         {query === '' && category === 'All' && (
           <>
+            <Text style={styles.sectionTitle}>More ways to trade</Text>
+            <ServiceShortcuts />
+
             <Text style={styles.sectionTitle}>⭐ Featured this week</Text>
             <FeaturedCarousel listings={featured} />
           </>
@@ -199,7 +205,7 @@ const makeStyles = (p: Palette) => StyleSheet.create({
   brandLockup: {
     flex: 1,
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'flex-start',
     gap: 10,
   },
   tagline: {
@@ -207,20 +213,6 @@ const makeStyles = (p: Palette) => StyleSheet.create({
     color: '#E9D5FF',
     fontWeight: '600',
     marginTop: 8,
-  },
-  sellBtn: {
-    backgroundColor: 'rgba(255, 255, 255, 0.14)',
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.25)',
-    height: 34,
-    paddingHorizontal: 12,
-    borderRadius: 999,
-    justifyContent: 'center',
-  },
-  sellBtnText: {
-    color: '#fff',
-    fontWeight: '800',
-    fontSize: 13,
   },
   iconBtn: {
     backgroundColor: 'rgba(255, 255, 255, 0.14)',

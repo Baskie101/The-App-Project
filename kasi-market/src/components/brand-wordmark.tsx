@@ -17,6 +17,10 @@ type Props = {
   colorB?: string;
   /** Horizontal space between the two columns. */
   gap?: number;
+  /** Draw a vertical line down the right edge of each word column. */
+  sideRule?: boolean;
+  /** Colour of that vertical line (defaults to black). */
+  ruleColor?: string;
 };
 
 const WORD_A = ['K', 'A', 'S', 'I'];
@@ -27,12 +31,23 @@ export function BrandWordmark({
   colorA = '#FFFFFF',
   colorB = '#E9D5FF',
   gap = 10,
+  sideRule = false,
+  ruleColor = '#000000',
 }: Props) {
   // Snug line height so the stacked letters read as one solid column.
   const lineHeight = Math.round(size * 1.04);
 
+  // The vertical line sits just to the right of each column, matching its height.
+  const ruleStyle = sideRule
+    ? {
+        borderRightWidth: Math.max(2, Math.round(size * 0.12)),
+        borderRightColor: ruleColor,
+        paddingRight: Math.max(3, Math.round(size * 0.22)),
+      }
+    : undefined;
+
   const column = (letters: string[], color: string, key: string) => (
-    <View>
+    <View style={ruleStyle}>
       {letters.map((ch, i) => (
         <Text
           key={`${key}${i}`}

@@ -62,16 +62,6 @@ function KasiTabBar({ state, navigation }: BottomTabBarProps) {
         );
       })}
 
-      {/* Group buys — a Stack screen, reached from the bar like a tab. */}
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Group buys"
-        style={({ pressed }) => [styles.item, pressed && styles.pressed]}
-        onPress={() => router.push('/group-buys')}>
-        <Text style={styles.emojiIcon}>🤝</Text>
-        <Text style={[styles.label, { color: p.inkSoft }]}>Groups</Text>
-      </Pressable>
-
       {/* Settings */}
       <Pressable
         accessibilityRole="button"

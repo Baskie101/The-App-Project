@@ -113,7 +113,7 @@ export default function CheckoutScreen() {
 
         <View style={styles.card}>
           <Row label="Items subtotal" value={money(fees.subtotal)} />
-          <Row label="Service fee" value={money(fees.serviceFee)} />
+          <Row label="Service fee" value={money(fees.buyerFee)} />
           <View style={styles.divider} />
           <Row label="Total to pay" value={money(fees.buyerTotal)} bold />
         </View>

@@ -78,9 +78,9 @@ export default function CartScreen() {
 
           <Row label="Items subtotal" value={money(fees.subtotal)} />
           <Row
-            label="Kasi Market service fee"
-            value={money(fees.serviceFee)}
-            hint="Small fee added so the app keeps running"
+            label="Service fee"
+            value={money(fees.buyerFee)}
+            hint="A small fee so the app keeps running"
           />
           <View style={styles.divider} />
           <Row label="You pay" value={money(fees.buyerTotal)} bold />
@@ -89,7 +89,9 @@ export default function CartScreen() {
         {/* The owner's view — what YOU earn from this order */}
         <View style={styles.earnCard}>
           <Text style={styles.earnTitle}>💚 What you earn from this order</Text>
-          <Row label="Service fee collected" value={money(fees.serviceFee)} light />
+          <Row label="Buyer fee" value={money(fees.buyerFee)} light />
+          <Row label="Seller commission" value={money(fees.sellerCommission)} light />
+          <Row label="Total fee collected" value={money(fees.serviceFee)} light />
           <Row
             label="– Payment processing (est.)"
             value={`-${money(fees.processingFee)}`}

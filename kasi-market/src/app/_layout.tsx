@@ -10,9 +10,11 @@ import { AnimatedSplashOverlay } from '@/components/animated-icon';
 import { AuthProvider } from '@/context/auth';
 import { CartProvider } from '@/context/cart';
 import { CurrencyProvider } from '@/context/currency';
+import { DeliveryJobsProvider } from '@/context/delivery-jobs';
 import { GroupBuysProvider } from '@/context/group-buys';
 import { ListingsProvider } from '@/context/listings';
 import { ModeProvider } from '@/context/mode';
+import { SwapsProvider } from '@/context/swaps';
 import { ThemeProvider, usePalette, useThemeMode } from '@/context/theme';
 
 /**
@@ -66,6 +68,14 @@ function RootNavigator() {
         <Stack.Screen name="edit-profile" options={{ title: 'Edit profile' }} />
         <Stack.Screen name="group-buys" options={{ title: 'Group Buys' }} />
         <Stack.Screen name="group-buy/[id]" options={{ title: 'Group Buy' }} />
+        <Stack.Screen name="delivery" options={{ title: 'Delivery Jobs' }} />
+        <Stack.Screen name="delivery/[id]" options={{ title: 'Delivery Job' }} />
+        <Stack.Screen
+          name="delivery-request"
+          options={{ title: 'Request a delivery', presentation: 'modal' }}
+        />
+        <Stack.Screen name="swaps" options={{ title: 'Swap & Barter' }} />
+        <Stack.Screen name="swap/[id]" options={{ title: 'Swap' }} />
         <Stack.Screen
           name="account"
           options={{ title: 'Account', presentation: 'modal' }}
@@ -83,10 +93,14 @@ export default function RootLayout() {
           <CurrencyProvider>
             <ListingsProvider>
               <GroupBuysProvider>
-                <CartProvider>
-                  <AnimatedSplashOverlay />
-                  <RootNavigator />
-                </CartProvider>
+                <DeliveryJobsProvider>
+                  <SwapsProvider>
+                    <CartProvider>
+                      <AnimatedSplashOverlay />
+                      <RootNavigator />
+                    </CartProvider>
+                  </SwapsProvider>
+                </DeliveryJobsProvider>
               </GroupBuysProvider>
             </ListingsProvider>
           </CurrencyProvider>

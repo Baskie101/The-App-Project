@@ -15,8 +15,10 @@ import {
 import {
   CURRENCY_LIST,
   DEFAULT_CURRENCY,
+  formatMoney,
   type CurrencyCode,
 } from '@/constants/currencies';
+import { calculateFees, SELLER_COMMISSION_RATE } from '@/constants/fees';
 import { usePalette, type Palette } from '@/context/theme';
 import { useListings } from '@/context/listings';
 import { CATEGORIES } from '@/data/listings';
@@ -40,6 +42,8 @@ export default function SellScreen() {
   const [submitting, setSubmitting] = useState(false);
 
   const priceValue = parseFloat(price.replace(',', '.'));
+  const validPrice = !Number.isNaN(priceValue) && priceValue > 0;
+  const sellerEstimate = validPrice ? calculateFees(priceValue) : null;
   const canSubmit =
     !!business.trim() &&
     !!title.trim() &&
@@ -137,6 +141,17 @@ export default function SellScreen() {
             value={price}
             onChangeText={setPrice}
           />
+          {sellerEstimate ? (
+            <Text style={styles.priceHint}>
+              💰 You’ll receive about{' '}
+              <Text style={styles.priceHintStrong}>
+                {formatMoney(sellerEstimate.sellerPayout, currency)}
+              </Text>{' '}
+              per sale — Kasi Market keeps a small{' '}
+              {Math.round(SELLER_COMMISSION_RATE * 100)}% (
+              {formatMoney(sellerEstimate.sellerCommission, currency)}).
+            </Text>
+          ) : null}
         </Field>
 
         <Field label="Currency *">
@@ -264,6 +279,16 @@ const makeStyles = (p: Palette) => StyleSheet.create({
     borderColor: p.border,
   },
   textarea: { height: 110, textAlignVertical: 'top' },
+  priceHint: {
+    fontSize: 12,
+    color: p.inkSoft,
+    marginTop: 6,
+    lineHeight: 17,
+  },
+  priceHintStrong: {
+    color: p.green,
+    fontWeight: '900',
+  },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chip: {
     paddingHorizontal: 14,
