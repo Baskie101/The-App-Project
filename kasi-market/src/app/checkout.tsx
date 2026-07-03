@@ -1,5 +1,5 @@
 import { Stack, router } from 'expo-router';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   Pressable,
@@ -11,7 +11,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { formatMoney, type CurrencyCode } from '@/constants/currencies';
-import { Brand } from '@/constants/theme';
+import { usePalette, type Palette } from '@/context/theme';
 import type { FeeBreakdown } from '@/constants/fees';
 import { useCart } from '@/context/cart';
 
@@ -19,6 +19,8 @@ type Phase = 'review' | 'paying' | 'done';
 type Receipt = { fees: FeeBreakdown; currency: CurrencyCode };
 
 export default function CheckoutScreen() {
+  const p = usePalette();
+  const styles = useMemo(() => makeStyles(p), [p]);
   const cart = useCart();
   const money = (n: number) => formatMoney(n, cart.currency);
   const [phase, setPhase] = useState<Phase>('review');
@@ -140,6 +142,8 @@ export default function CheckoutScreen() {
 }
 
 function Row({ label, value, bold }: { label: string; value: string; bold?: boolean }) {
+  const p = usePalette();
+  const styles = useMemo(() => makeStyles(p), [p]);
   return (
     <View style={styles.row}>
       <Text style={[styles.rowLabel, bold && styles.rowStrong]}>{label}</Text>
@@ -157,6 +161,8 @@ function ReceiptRow({
   value: string;
   highlight?: boolean;
 }) {
+  const p = usePalette();
+  const styles = useMemo(() => makeStyles(p), [p]);
   return (
     <View style={styles.row}>
       <Text style={[styles.receiptLabel, highlight && styles.receiptStrong]}>{label}</Text>
@@ -165,86 +171,86 @@ function ReceiptRow({
   );
 }
 
-const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: Brand.surfaceMuted },
+const makeStyles = (p: Palette) => StyleSheet.create({
+  screen: { flex: 1, backgroundColor: p.surfaceMuted },
   body: { padding: 16 },
-  heading: { fontSize: 22, fontWeight: '900', color: Brand.ink },
-  sub: { fontSize: 14, color: Brand.inkSoft, marginTop: 4, marginBottom: 8 },
+  heading: { fontSize: 22, fontWeight: '900', color: p.ink },
+  sub: { fontSize: 14, color: p.inkSoft, marginTop: 4, marginBottom: 8 },
   card: {
-    backgroundColor: Brand.surface,
+    backgroundColor: p.surface,
     borderRadius: 16,
     padding: 16,
     borderWidth: 1,
-    borderColor: Brand.border,
+    borderColor: p.border,
     marginTop: 14,
   },
-  cardTitle: { fontSize: 13, fontWeight: '800', color: Brand.inkSoft, marginBottom: 10 },
+  cardTitle: { fontSize: 13, fontWeight: '800', color: p.inkSoft, marginBottom: 10 },
   payMethod: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   payIcon: { fontSize: 26 },
-  payName: { fontSize: 15, fontWeight: '800', color: Brand.ink },
-  payHint: { fontSize: 12, color: Brand.inkSoft, marginTop: 2 },
+  payName: { fontSize: 15, fontWeight: '800', color: p.ink },
+  payHint: { fontSize: 12, color: p.inkSoft, marginTop: 2 },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 6 },
-  rowLabel: { fontSize: 14, color: Brand.inkSoft, fontWeight: '600' },
-  rowValue: { fontSize: 14, color: Brand.ink, fontWeight: '700' },
-  rowStrong: { fontSize: 17, fontWeight: '900', color: Brand.ink },
-  divider: { height: 1, backgroundColor: Brand.border, marginVertical: 6 },
+  rowLabel: { fontSize: 14, color: p.inkSoft, fontWeight: '600' },
+  rowValue: { fontSize: 14, color: p.ink, fontWeight: '700' },
+  rowStrong: { fontSize: 17, fontWeight: '900', color: p.ink },
+  divider: { height: 1, backgroundColor: p.border, marginVertical: 6 },
 
   payBar: {
     position: 'absolute',
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundColor: Brand.surface,
+    backgroundColor: p.surface,
     borderTopWidth: 1,
-    borderTopColor: Brand.border,
+    borderTopColor: p.border,
     paddingHorizontal: 16,
     paddingTop: 12,
   },
   payBtn: {
-    backgroundColor: Brand.primary,
+    backgroundColor: p.primary,
     borderRadius: 14,
     paddingVertical: 16,
     alignItems: 'center',
-    shadowColor: Brand.glow,
+    shadowColor: p.glow,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.5,
     shadowRadius: 12,
     elevation: 8,
   },
   payText: { color: '#fff', fontWeight: '900', fontSize: 17 },
-  secureNote: { textAlign: 'center', fontSize: 12, color: Brand.inkSoft, marginTop: 8, fontWeight: '600' },
+  secureNote: { textAlign: 'center', fontSize: 12, color: p.inkSoft, marginTop: 8, fontWeight: '600' },
 
   // success
-  successScreen: { flex: 1, backgroundColor: Brand.surface },
+  successScreen: { flex: 1, backgroundColor: p.surface },
   successInner: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 28 },
   tick: {
     width: 84,
     height: 84,
     borderRadius: 999,
-    backgroundColor: Brand.green,
+    backgroundColor: p.green,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 18,
   },
   tickMark: { color: '#fff', fontSize: 46, fontWeight: '900', marginTop: -4 },
-  successTitle: { fontSize: 26, fontWeight: '900', color: Brand.ink },
-  successSub: { fontSize: 15, color: Brand.inkSoft, textAlign: 'center', marginTop: 6 },
+  successTitle: { fontSize: 26, fontWeight: '900', color: p.ink },
+  successSub: { fontSize: 15, color: p.inkSoft, textAlign: 'center', marginTop: 6 },
   receiptCard: {
     alignSelf: 'stretch',
-    backgroundColor: Brand.surfaceMuted,
+    backgroundColor: p.surfaceMuted,
     borderRadius: 16,
     padding: 16,
     marginTop: 24,
     borderWidth: 1,
-    borderColor: Brand.border,
+    borderColor: p.border,
   },
-  receiptLabel: { fontSize: 14, color: Brand.inkSoft, fontWeight: '600' },
-  receiptValue: { fontSize: 14, color: Brand.ink, fontWeight: '700' },
-  receiptStrong: { fontSize: 17, fontWeight: '900', color: Brand.green },
-  receiptDivider: { height: 1, backgroundColor: Brand.border, marginVertical: 8 },
+  receiptLabel: { fontSize: 14, color: p.inkSoft, fontWeight: '600' },
+  receiptValue: { fontSize: 14, color: p.ink, fontWeight: '700' },
+  receiptStrong: { fontSize: 17, fontWeight: '900', color: p.green },
+  receiptDivider: { height: 1, backgroundColor: p.border, marginVertical: 8 },
   demoNote: {
     fontSize: 12,
-    color: Brand.inkSoft,
+    color: p.inkSoft,
     textAlign: 'center',
     marginTop: 18,
     lineHeight: 18,
@@ -253,7 +259,7 @@ const styles = StyleSheet.create({
   doneBtn: {
     marginTop: 24,
     alignSelf: 'stretch',
-    backgroundColor: Brand.primary,
+    backgroundColor: p.primary,
     borderRadius: 14,
     paddingVertical: 16,
     alignItems: 'center',

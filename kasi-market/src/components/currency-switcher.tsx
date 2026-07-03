@@ -4,7 +4,7 @@
  * simple list of every supported currency.
  */
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   Modal,
   Pressable,
@@ -16,10 +16,12 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { CURRENCY_LIST } from '@/constants/currencies';
-import { Brand } from '@/constants/theme';
 import { useCurrency } from '@/context/currency';
+import { usePalette, type Palette } from '@/context/theme';
 
 export function CurrencySwitcher() {
+  const p = usePalette();
+  const styles = useMemo(() => makeStyles(p), [p]);
   const { code, setCode } = useCurrency();
   const [open, setOpen] = useState(false);
 
@@ -86,18 +88,20 @@ export function CurrencySwitcher() {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (p: Palette) => StyleSheet.create({
   button: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 5,
-    backgroundColor: '#fff',
-    height: 40,
-    paddingHorizontal: 12,
+    gap: 4,
+    backgroundColor: 'rgba(255, 255, 255, 0.14)',
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.25)',
+    height: 34,
+    paddingHorizontal: 10,
     borderRadius: 999,
   },
-  buttonFlag: { fontSize: 16 },
-  buttonCode: { color: Brand.primary, fontWeight: '800', fontSize: 13 },
+  buttonFlag: { fontSize: 14 },
+  buttonCode: { color: '#fff', fontWeight: '800', fontSize: 12 },
 
   backdrop: {
     flex: 1,
@@ -105,25 +109,25 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   sheet: {
-    backgroundColor: Brand.surface,
+    backgroundColor: p.surface,
     borderTopLeftRadius: 22,
     borderTopRightRadius: 22,
     paddingHorizontal: 16,
     paddingTop: 8,
     maxHeight: '75%',
     borderTopWidth: 1,
-    borderColor: Brand.border,
+    borderColor: p.border,
   },
   handle: {
     alignSelf: 'center',
     width: 40,
     height: 5,
     borderRadius: 999,
-    backgroundColor: Brand.border,
+    backgroundColor: p.border,
     marginBottom: 10,
   },
-  sheetTitle: { fontSize: 18, fontWeight: '900', color: Brand.ink },
-  sheetHint: { fontSize: 13, color: Brand.inkSoft, marginTop: 2, marginBottom: 8 },
+  sheetTitle: { fontSize: 18, fontWeight: '900', color: p.ink },
+  sheetHint: { fontSize: 13, color: p.inkSoft, marginTop: 2, marginBottom: 8 },
   list: { marginTop: 4 },
   row: {
     flexDirection: 'row',
@@ -133,9 +137,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     borderRadius: 12,
   },
-  rowActive: { backgroundColor: Brand.primaryLight },
+  rowActive: { backgroundColor: p.primaryLight },
   rowFlag: { fontSize: 24 },
-  rowName: { fontSize: 15, fontWeight: '700', color: Brand.ink },
-  rowMeta: { fontSize: 12, color: Brand.inkSoft, marginTop: 1 },
-  check: { fontSize: 18, fontWeight: '900', color: Brand.primary },
+  rowName: { fontSize: 15, fontWeight: '700', color: p.ink },
+  rowMeta: { fontSize: 12, color: p.inkSoft, marginTop: 1 },
+  check: { fontSize: 18, fontWeight: '900', color: p.primary },
 });

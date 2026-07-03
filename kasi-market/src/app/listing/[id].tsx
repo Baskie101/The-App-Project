@@ -1,5 +1,6 @@
 import { Image } from 'expo-image';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { useMemo } from 'react';
 import {
   Alert,
   Linking,
@@ -12,10 +13,10 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { formatMoney } from '@/constants/currencies';
-import { Brand } from '@/constants/theme';
 import { useCart } from '@/context/cart';
 import { useCurrency } from '@/context/currency';
 import { useListings } from '@/context/listings';
+import { usePalette, type Palette } from '@/context/theme';
 
 export default function ListingDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -23,6 +24,8 @@ export default function ListingDetailScreen() {
   const listing = getById(id);
   const cart = useCart();
   const { code: displayCode, display } = useCurrency();
+  const p = usePalette();
+  const styles = useMemo(() => makeStyles(p), [p]);
 
   if (!listing) {
     return (
@@ -151,52 +154,52 @@ export default function ListingDetailScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: Brand.surface },
-  image: { width: '100%', height: 280, backgroundColor: Brand.surfaceMuted },
+const makeStyles = (p: Palette) => StyleSheet.create({
+  screen: { flex: 1, backgroundColor: p.surface },
+  image: { width: '100%', height: 280, backgroundColor: p.surfaceMuted },
   body: { padding: 16 },
   badge: {
     alignSelf: 'flex-start',
-    backgroundColor: Brand.primary,
+    backgroundColor: p.primary,
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: 999,
     marginBottom: 8,
   },
   badgeText: { color: '#fff', fontSize: 12, fontWeight: '700' },
-  title: { fontSize: 22, fontWeight: '900', color: Brand.ink },
-  price: { fontSize: 24, fontWeight: '900', color: Brand.primary, marginTop: 4 },
-  priceNote: { fontSize: 12, color: Brand.inkSoft, marginTop: 2 },
+  title: { fontSize: 22, fontWeight: '900', color: p.ink },
+  price: { fontSize: 24, fontWeight: '900', color: p.primary, marginTop: 4 },
+  priceNote: { fontSize: 12, color: p.inkSoft, marginTop: 2 },
   metaRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 6 },
-  rating: { fontSize: 14, fontWeight: '800', color: Brand.star },
-  dot: { color: Brand.inkSoft },
-  meta: { fontSize: 14, color: Brand.inkSoft, fontWeight: '600' },
+  rating: { fontSize: 14, fontWeight: '800', color: p.star },
+  dot: { color: p.inkSoft },
+  meta: { fontSize: 14, color: p.inkSoft, fontWeight: '600' },
   bizCard: {
-    backgroundColor: Brand.surfaceMuted,
+    backgroundColor: p.surfaceMuted,
     borderRadius: 14,
     padding: 14,
     marginTop: 16,
   },
-  bizName: { fontSize: 16, fontWeight: '800', color: Brand.ink },
-  bizLoc: { fontSize: 13, color: Brand.inkSoft, marginTop: 2 },
+  bizName: { fontSize: 16, fontWeight: '800', color: p.ink },
+  bizLoc: { fontSize: 13, color: p.inkSoft, marginTop: 2 },
   sectionLabel: {
     fontSize: 13,
     fontWeight: '800',
-    color: Brand.inkSoft,
+    color: p.inkSoft,
     textTransform: 'uppercase',
     letterSpacing: 0.5,
     marginTop: 20,
     marginBottom: 6,
   },
-  description: { fontSize: 15, lineHeight: 22, color: Brand.ink },
+  description: { fontSize: 15, lineHeight: 22, color: p.ink },
   contactBar: {
     position: 'absolute',
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundColor: Brand.surface,
+    backgroundColor: p.surface,
     borderTopWidth: 1,
-    borderTopColor: Brand.border,
+    borderTopColor: p.border,
   },
   buyRow: {
     flexDirection: 'row',
@@ -206,21 +209,21 @@ const styles = StyleSheet.create({
   },
   cartBtn: {
     flex: 1,
-    backgroundColor: Brand.primaryLight,
+    backgroundColor: p.primaryLight,
     borderRadius: 14,
     paddingVertical: 14,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: Brand.primary,
+    borderColor: p.primary,
   },
   cartText: { color: '#D8B4FE', fontWeight: '800', fontSize: 15 },
   buyBtn: {
     flex: 1.4,
-    backgroundColor: Brand.primary,
+    backgroundColor: p.primary,
     borderRadius: 14,
     paddingVertical: 14,
     alignItems: 'center',
-    shadowColor: Brand.glow,
+    shadowColor: p.glow,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.5,
     shadowRadius: 12,
@@ -235,17 +238,17 @@ const styles = StyleSheet.create({
   },
   callBtn: {
     flex: 1,
-    backgroundColor: Brand.surfaceMuted,
+    backgroundColor: p.surfaceMuted,
     borderRadius: 14,
     paddingVertical: 12,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: Brand.border,
+    borderColor: p.border,
   },
-  callText: { color: Brand.ink, fontWeight: '800', fontSize: 14 },
+  callText: { color: p.ink, fontWeight: '800', fontSize: 14 },
   waBtn: {
     flex: 1,
-    backgroundColor: Brand.green,
+    backgroundColor: p.green,
     borderRadius: 14,
     paddingVertical: 12,
     alignItems: 'center',
@@ -257,7 +260,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     padding: 24,
-    backgroundColor: Brand.surface,
+    backgroundColor: p.surface,
   },
-  missingText: { fontSize: 16, color: Brand.inkSoft, textAlign: 'center' },
+  missingText: { fontSize: 16, color: p.inkSoft, textAlign: 'center' },
 });

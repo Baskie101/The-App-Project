@@ -23,6 +23,8 @@ export type User = {
   name: string;
   email: string;
   role: Role;
+  /** Optional profile photo — a local image URI saved on this phone. */
+  avatar?: string;
 };
 
 /** How an account is stored on the device (includes the password). */
@@ -44,6 +46,12 @@ type AuthContextValue = {
   }) => Promise<AuthResult>;
   login: (input: { email: string; password: string }) => Promise<AuthResult>;
   logout: () => Promise<void>;
+  /** Update the signed-in person's name / email / photo (kept on this phone). */
+  updateProfile: (input: {
+    name: string;
+    email: string;
+    avatar?: string;
+  }) => Promise<AuthResult>;
 };
 
 const ACCOUNTS_KEY = 'km_accounts_v1';
@@ -144,8 +152,43 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     await persistCurrent(null);
   };
 
+  const updateProfile: AuthContextValue['updateProfile'] = async ({
+    name,
+    email,
+    avatar,
+  }) => {
+    if (!user) return { ok: false, error: 'You need to be logged in.' };
+
+    const trimmedName = name.trim();
+    const em = cleanEmail(email);
+    if (!trimmedName) return { ok: false, error: 'Please enter your name.' };
+    if (!looksLikeEmail(em))
+      return { ok: false, error: 'Please enter a valid email address.' };
+
+    // `avatar` left out → keep the current photo; '' → remove it; a URI → set it.
+    const nextAvatar = avatar === undefined ? user.avatar : avatar || undefined;
+
+    const accounts = await readAccounts();
+    // If they changed their email, make sure it isn't already taken by someone else.
+    if (
+      em !== user.email &&
+      accounts.some((a) => a.email === em && a.id !== user.id)
+    ) {
+      return { ok: false, error: 'That email is already used by another account.' };
+    }
+
+    const updatedAccounts = accounts.map((a) =>
+      a.id === user.id
+        ? { ...a, name: trimmedName, email: em, avatar: nextAvatar }
+        : a,
+    );
+    await writeAccounts(updatedAccounts);
+    await persistCurrent({ ...user, name: trimmedName, email: em, avatar: nextAvatar });
+    return { ok: true };
+  };
+
   const value = useMemo<AuthContextValue>(
-    () => ({ user, loading, signUp, login, logout }),
+    () => ({ user, loading, signUp, login, logout, updateProfile }),
     [user, loading],
   );
 

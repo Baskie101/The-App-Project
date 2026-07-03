@@ -1,13 +1,16 @@
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
+import { useMemo } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { formatMoney } from '@/constants/currencies';
-import { Brand } from '@/constants/theme';
 import { useCart } from '@/context/cart';
+import { usePalette, type Palette } from '@/context/theme';
 
 export default function CartScreen() {
+  const p = usePalette();
+  const styles = useMemo(() => makeStyles(p), [p]);
   const cart = useCart();
   // Everything in one cart shares a currency, so format with the cart's currency.
   const money = (n: number) => formatMoney(n, cart.currency);
@@ -133,6 +136,8 @@ function Row({
   bold?: boolean;
   light?: boolean;
 }) {
+  const p = usePalette();
+  const styles = useMemo(() => makeStyles(p), [p]);
   return (
     <View style={styles.row}>
       <View style={{ flex: 1 }}>
@@ -148,56 +153,56 @@ function Row({
   );
 }
 
-const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: Brand.surfaceMuted },
+const makeStyles = (p: Palette) => StyleSheet.create({
+  screen: { flex: 1, backgroundColor: p.surfaceMuted },
   body: { padding: 16 },
   item: {
     flexDirection: 'row',
-    backgroundColor: Brand.surface,
+    backgroundColor: p.surface,
     borderRadius: 16,
     padding: 10,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: Brand.border,
+    borderColor: p.border,
     gap: 12,
   },
-  thumb: { width: 72, height: 72, borderRadius: 12, backgroundColor: Brand.surfaceMuted },
+  thumb: { width: 72, height: 72, borderRadius: 12, backgroundColor: p.surfaceMuted },
   itemBody: { flex: 1, justifyContent: 'center' },
-  itemTitle: { fontSize: 15, fontWeight: '800', color: Brand.ink },
-  itemBiz: { fontSize: 12, color: Brand.inkSoft, marginTop: 2 },
-  itemPrice: { fontSize: 15, fontWeight: '900', color: Brand.primary, marginTop: 4 },
+  itemTitle: { fontSize: 15, fontWeight: '800', color: p.ink },
+  itemBiz: { fontSize: 12, color: p.inkSoft, marginTop: 2 },
+  itemPrice: { fontSize: 15, fontWeight: '900', color: p.primary, marginTop: 4 },
   qtyCol: { alignItems: 'center', justifyContent: 'space-between', gap: 8 },
   stepper: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: Brand.surfaceMuted,
+    backgroundColor: p.surfaceMuted,
     borderRadius: 999,
     borderWidth: 1,
-    borderColor: Brand.border,
+    borderColor: p.border,
   },
   stepBtn: { width: 30, height: 30, alignItems: 'center', justifyContent: 'center' },
-  stepText: { fontSize: 16, fontWeight: '900', color: Brand.ink },
-  qty: { minWidth: 22, textAlign: 'center', fontSize: 14, fontWeight: '800', color: Brand.ink },
+  stepText: { fontSize: 16, fontWeight: '900', color: p.ink },
+  qty: { minWidth: 22, textAlign: 'center', fontSize: 14, fontWeight: '800', color: p.ink },
   remove: { fontSize: 12, color: '#F87171', fontWeight: '700' },
 
   summary: {
-    backgroundColor: Brand.surface,
+    backgroundColor: p.surface,
     borderRadius: 16,
     padding: 16,
     borderWidth: 1,
-    borderColor: Brand.border,
+    borderColor: p.border,
   },
-  summaryTitle: { fontSize: 16, fontWeight: '900', color: Brand.ink, marginBottom: 10 },
+  summaryTitle: { fontSize: 16, fontWeight: '900', color: p.ink, marginBottom: 10 },
   row: { flexDirection: 'row', alignItems: 'center', paddingVertical: 6 },
-  rowLabel: { fontSize: 14, color: Brand.inkSoft, fontWeight: '600' },
-  rowHint: { fontSize: 11, color: Brand.inkSoft, marginTop: 1 },
-  rowValue: { fontSize: 14, color: Brand.ink, fontWeight: '700' },
-  rowStrong: { fontSize: 16, fontWeight: '900', color: Brand.ink },
+  rowLabel: { fontSize: 14, color: p.inkSoft, fontWeight: '600' },
+  rowHint: { fontSize: 11, color: p.inkSoft, marginTop: 1 },
+  rowValue: { fontSize: 14, color: p.ink, fontWeight: '700' },
+  rowStrong: { fontSize: 16, fontWeight: '900', color: p.ink },
   rowLight: { color: '#fff' },
-  divider: { height: 1, backgroundColor: Brand.border, marginVertical: 6 },
+  divider: { height: 1, backgroundColor: p.border, marginVertical: 6 },
 
   earnCard: {
-    backgroundColor: Brand.green,
+    backgroundColor: p.green,
     borderRadius: 16,
     padding: 16,
     marginTop: 14,
@@ -210,9 +215,9 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundColor: Brand.surface,
+    backgroundColor: p.surface,
     borderTopWidth: 1,
-    borderTopColor: Brand.border,
+    borderTopColor: p.border,
   },
   checkoutInner: {
     flexDirection: 'row',
@@ -221,14 +226,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingTop: 12,
   },
-  checkoutLabel: { fontSize: 12, color: Brand.inkSoft, fontWeight: '700' },
-  checkoutTotal: { fontSize: 20, fontWeight: '900', color: Brand.ink },
+  checkoutLabel: { fontSize: 12, color: p.inkSoft, fontWeight: '700' },
+  checkoutTotal: { fontSize: 20, fontWeight: '900', color: p.ink },
   checkoutBtn: {
-    backgroundColor: Brand.primary,
+    backgroundColor: p.primary,
     borderRadius: 14,
     paddingVertical: 14,
     paddingHorizontal: 28,
-    shadowColor: Brand.glow,
+    shadowColor: p.glow,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.5,
     shadowRadius: 12,
@@ -241,14 +246,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     padding: 32,
-    backgroundColor: Brand.surfaceMuted,
+    backgroundColor: p.surfaceMuted,
   },
   emptyIcon: { fontSize: 56, marginBottom: 12 },
-  emptyTitle: { fontSize: 20, fontWeight: '900', color: Brand.ink },
-  emptyText: { fontSize: 14, color: Brand.inkSoft, textAlign: 'center', marginTop: 6 },
+  emptyTitle: { fontSize: 20, fontWeight: '900', color: p.ink },
+  emptyText: { fontSize: 14, color: p.inkSoft, textAlign: 'center', marginTop: 6 },
   browseBtn: {
     marginTop: 20,
-    backgroundColor: Brand.primary,
+    backgroundColor: p.primary,
     borderRadius: 14,
     paddingVertical: 14,
     paddingHorizontal: 28,

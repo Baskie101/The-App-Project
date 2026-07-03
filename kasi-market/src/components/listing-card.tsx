@@ -1,13 +1,16 @@
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
+import { useMemo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { Brand } from '@/constants/theme';
+import { usePalette, type Palette } from '@/context/theme';
 import { useCurrency } from '@/context/currency';
 import type { Listing } from '@/data/listings';
 
 export function ListingCard({ listing }: { listing: Listing }) {
   const { display } = useCurrency();
+  const p = usePalette();
+  const styles = useMemo(() => makeStyles(p), [p]);
   return (
     <Pressable
       style={({ pressed }) => [styles.card, pressed && styles.pressed]}
@@ -47,14 +50,14 @@ export function ListingCard({ listing }: { listing: Listing }) {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (p: Palette) => StyleSheet.create({
   card: {
     width: '100%',
-    backgroundColor: Brand.surface,
+    backgroundColor: p.surface,
     borderRadius: 16,
     overflow: 'hidden',
     borderWidth: 1,
-    borderColor: Brand.border,
+    borderColor: p.border,
   },
   pressed: {
     opacity: 0.85,
@@ -62,13 +65,13 @@ const styles = StyleSheet.create({
   image: {
     width: '100%',
     height: 130,
-    backgroundColor: Brand.surfaceMuted,
+    backgroundColor: p.surfaceMuted,
   },
   badge: {
     position: 'absolute',
     top: 8,
     left: 8,
-    backgroundColor: Brand.primary,
+    backgroundColor: p.primary,
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 999,
@@ -85,16 +88,16 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 14,
     fontWeight: '700',
-    color: Brand.ink,
+    color: p.ink,
   },
   price: {
     fontSize: 16,
     fontWeight: '800',
-    color: Brand.primary,
+    color: p.primary,
   },
   business: {
     fontSize: 12,
-    color: Brand.inkSoft,
+    color: p.inkSoft,
   },
   metaRow: {
     flexDirection: 'row',
@@ -104,12 +107,12 @@ const styles = StyleSheet.create({
   },
   meta: {
     fontSize: 11,
-    color: Brand.inkSoft,
+    color: p.inkSoft,
     flexShrink: 1,
   },
   rating: {
     fontSize: 11,
     fontWeight: '700',
-    color: Brand.star,
+    color: p.star,
   },
 });

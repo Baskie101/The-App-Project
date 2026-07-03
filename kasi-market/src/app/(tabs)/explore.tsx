@@ -3,7 +3,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ListingCard } from '@/components/listing-card';
-import { Brand } from '@/constants/theme';
+import { usePalette, type Palette } from '@/context/theme';
 import { useListings } from '@/context/listings';
 import { CATEGORIES } from '@/data/listings';
 
@@ -37,6 +37,9 @@ export default function CategoriesScreen() {
         : listings.filter((l) => l.category === category),
     [listings, category],
   );
+
+  const p = usePalette();
+  const styles = useMemo(() => makeStyles(p), [p]);
 
   return (
     <View style={styles.screen}>
@@ -88,15 +91,15 @@ export default function CategoriesScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: Brand.surfaceMuted },
+const makeStyles = (p: Palette) => StyleSheet.create({
+  screen: { flex: 1, backgroundColor: p.surfaceMuted },
   header: {
-    backgroundColor: Brand.primaryDark,
+    backgroundColor: p.primaryDark,
     paddingHorizontal: 16,
     paddingBottom: 16,
     borderBottomLeftRadius: 24,
     borderBottomRightRadius: 24,
-    shadowColor: Brand.glow,
+    shadowColor: p.glow,
     shadowOffset: { width: 0, height: 8 },
     shadowOpacity: 0.45,
     shadowRadius: 16,
@@ -114,30 +117,30 @@ const styles = StyleSheet.create({
   },
   tile: {
     width: '31%',
-    backgroundColor: Brand.surface,
+    backgroundColor: p.surface,
     borderRadius: 16,
     paddingVertical: 16,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: Brand.border,
+    borderColor: p.border,
   },
   tileActive: {
-    backgroundColor: Brand.primary,
-    borderColor: Brand.primary,
-    shadowColor: Brand.glow,
+    backgroundColor: p.primary,
+    borderColor: p.primary,
+    shadowColor: p.glow,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.5,
     shadowRadius: 10,
     elevation: 8,
   },
   tileIcon: { fontSize: 26, marginBottom: 6 },
-  tileText: { fontSize: 13, fontWeight: '800', color: Brand.ink },
-  tileCount: { fontSize: 10, color: Brand.inkSoft, marginTop: 2 },
+  tileText: { fontSize: 13, fontWeight: '800', color: p.ink },
+  tileCount: { fontSize: 10, color: p.inkSoft, marginTop: 2 },
   tileTextActive: { color: '#fff' },
   sectionTitle: {
     fontSize: 17,
     fontWeight: '800',
-    color: Brand.ink,
+    color: p.ink,
     paddingHorizontal: 16,
     marginTop: 22,
     marginBottom: 10,

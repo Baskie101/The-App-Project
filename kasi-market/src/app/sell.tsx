@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   Alert,
   KeyboardAvoidingView,
@@ -17,13 +17,15 @@ import {
   DEFAULT_CURRENCY,
   type CurrencyCode,
 } from '@/constants/currencies';
-import { Brand } from '@/constants/theme';
+import { usePalette, type Palette } from '@/context/theme';
 import { useListings } from '@/context/listings';
 import { CATEGORIES } from '@/data/listings';
 
 const PICKABLE = CATEGORIES.filter((c) => c !== 'All');
 
 export default function SellScreen() {
+  const p = usePalette();
+  const styles = useMemo(() => makeStyles(p), [p]);
   const { addListing, source } = useListings();
 
   const [business, setBusiness] = useState('');
@@ -234,6 +236,8 @@ export default function SellScreen() {
 }
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
+  const p = usePalette();
+  const styles = useMemo(() => makeStyles(p), [p]);
   return (
     <View style={styles.field}>
       <Text style={styles.label}>{label}</Text>
@@ -242,43 +246,43 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
   );
 }
 
-const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: Brand.surface },
+const makeStyles = (p: Palette) => StyleSheet.create({
+  screen: { flex: 1, backgroundColor: p.surface },
   body: { padding: 16 },
-  heading: { fontSize: 22, fontWeight: '900', color: Brand.ink },
-  sub: { fontSize: 14, color: Brand.inkSoft, marginTop: 4, marginBottom: 12 },
+  heading: { fontSize: 22, fontWeight: '900', color: p.ink },
+  sub: { fontSize: 14, color: p.inkSoft, marginTop: 4, marginBottom: 12 },
   field: { marginTop: 14 },
-  label: { fontSize: 13, fontWeight: '800', color: Brand.ink, marginBottom: 6 },
+  label: { fontSize: 13, fontWeight: '800', color: p.ink, marginBottom: 6 },
   input: {
-    backgroundColor: Brand.surfaceMuted,
+    backgroundColor: p.surfaceMuted,
     borderRadius: 12,
     paddingHorizontal: 14,
     paddingVertical: 12,
     fontSize: 15,
-    color: Brand.ink,
+    color: p.ink,
     borderWidth: 1,
-    borderColor: Brand.border,
+    borderColor: p.border,
   },
   textarea: { height: 110, textAlignVertical: 'top' },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chip: {
     paddingHorizontal: 14,
     paddingVertical: 9,
-    backgroundColor: Brand.surfaceMuted,
+    backgroundColor: p.surfaceMuted,
     borderRadius: 999,
     borderWidth: 1,
-    borderColor: Brand.border,
+    borderColor: p.border,
   },
-  chipActive: { backgroundColor: Brand.primary, borderColor: Brand.primary },
-  chipText: { fontSize: 13, fontWeight: '700', color: Brand.inkSoft },
+  chipActive: { backgroundColor: p.primary, borderColor: p.primary },
+  chipText: { fontSize: 13, fontWeight: '700', color: p.inkSoft },
   chipTextActive: { color: '#fff' },
   submit: {
     marginTop: 24,
-    backgroundColor: Brand.primary,
+    backgroundColor: p.primary,
     borderRadius: 14,
     paddingVertical: 16,
     alignItems: 'center',
-    shadowColor: Brand.glow,
+    shadowColor: p.glow,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.5,
     shadowRadius: 12,

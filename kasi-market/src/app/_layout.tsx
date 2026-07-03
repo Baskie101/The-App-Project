@@ -1,59 +1,91 @@
-import { DarkTheme, Stack, ThemeProvider } from 'expo-router';
+import {
+  DarkTheme,
+  DefaultTheme,
+  Stack,
+  ThemeProvider as NavThemeProvider,
+} from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
 
 import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import { Brand } from '@/constants/theme';
 import { AuthProvider } from '@/context/auth';
 import { CartProvider } from '@/context/cart';
 import { CurrencyProvider } from '@/context/currency';
 import { ListingsProvider } from '@/context/listings';
+import { ModeProvider } from '@/context/mode';
+import { ThemeProvider, usePalette, useThemeMode } from '@/context/theme';
 
-// Kasi Market always wears its black-and-purple identity, so we lock in a
-// dark navigation theme (rather than following the phone's light/dark setting)
-// and tint the base colours so screen transitions never flash white.
-const KasiTheme = {
-  ...DarkTheme,
-  colors: {
-    ...DarkTheme.colors,
-    background: Brand.surfaceMuted,
-    card: Brand.primaryDark,
-    border: Brand.border,
-    primary: Brand.primary,
-    text: Brand.ink,
-  },
-};
+/**
+ * The navigation shell. It lives INSIDE the ThemeProvider so it can read the
+ * active palette and re-colour the navigation chrome (screen backgrounds,
+ * headers, status bar) the instant the shopper flips dark ⇄ light.
+ */
+function RootNavigator() {
+  const p = usePalette();
+  const { mode } = useThemeMode();
+
+  const navTheme = {
+    ...(mode === 'dark' ? DarkTheme : DefaultTheme),
+    colors: {
+      ...(mode === 'dark' ? DarkTheme.colors : DefaultTheme.colors),
+      background: p.surfaceMuted,
+      card: p.primaryDark,
+      border: p.border,
+      primary: p.primary,
+      text: p.ink,
+    },
+  };
+
+  return (
+    <NavThemeProvider value={navTheme}>
+      {/* Light icons on the dark look, dark icons on the light look. */}
+      <StatusBar style={mode === 'dark' ? 'light' : 'dark'} />
+      <Stack
+        screenOptions={{
+          // Headers stay brand-purple in both looks, so white text always reads.
+          headerStyle: { backgroundColor: p.primaryDark },
+          headerTintColor: '#ffffff',
+          headerTitleStyle: { fontWeight: '800' },
+          headerBackButtonDisplayMode: 'minimal',
+          contentStyle: { backgroundColor: p.surfaceMuted },
+        }}>
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen
+          name="login"
+          options={{ headerShown: false, gestureEnabled: false }}
+        />
+        <Stack.Screen name="seller" options={{ headerShown: false }} />
+        <Stack.Screen name="listing/[id]" options={{ title: 'Listing' }} />
+        <Stack.Screen
+          name="sell"
+          options={{ title: 'Sell on Kasi Market', presentation: 'modal' }}
+        />
+        <Stack.Screen name="cart" options={{ title: 'Your Cart' }} />
+        <Stack.Screen name="checkout" options={{ title: 'Checkout' }} />
+        <Stack.Screen name="settings" options={{ title: 'Settings' }} />
+        <Stack.Screen name="edit-profile" options={{ title: 'Edit profile' }} />
+        <Stack.Screen
+          name="account"
+          options={{ title: 'Account', presentation: 'modal' }}
+        />
+      </Stack>
+    </NavThemeProvider>
+  );
+}
 
 export default function RootLayout() {
   return (
-    <ThemeProvider value={KasiTheme}>
+    <ThemeProvider>
       <AuthProvider>
-      <CurrencyProvider>
-      <ListingsProvider>
-      <CartProvider>
-        <AnimatedSplashOverlay />
-        <Stack
-          screenOptions={{
-            headerStyle: { backgroundColor: Brand.primaryDark },
-            headerTintColor: '#ffffff',
-            headerTitleStyle: { fontWeight: '800' },
-            headerBackButtonDisplayMode: 'minimal',
-            contentStyle: { backgroundColor: Brand.surfaceMuted },
-          }}>
-          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-          <Stack.Screen name="listing/[id]" options={{ title: 'Listing' }} />
-          <Stack.Screen
-            name="sell"
-            options={{ title: 'Sell on Kasi Market', presentation: 'modal' }}
-          />
-          <Stack.Screen name="cart" options={{ title: 'Your Cart' }} />
-          <Stack.Screen name="checkout" options={{ title: 'Checkout' }} />
-          <Stack.Screen
-            name="account"
-            options={{ title: 'Account', presentation: 'modal' }}
-          />
-        </Stack>
-      </CartProvider>
-      </ListingsProvider>
-      </CurrencyProvider>
+        <ModeProvider>
+          <CurrencyProvider>
+            <ListingsProvider>
+              <CartProvider>
+                <AnimatedSplashOverlay />
+                <RootNavigator />
+              </CartProvider>
+            </ListingsProvider>
+          </CurrencyProvider>
+        </ModeProvider>
       </AuthProvider>
     </ThemeProvider>
   );

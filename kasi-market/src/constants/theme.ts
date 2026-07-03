@@ -33,7 +33,28 @@ export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
  * A premium black-and-purple identity: deep, near-black surfaces with a
  * vivid violet that carries energy, hustle and a high-end, night-market feel.
  */
-export const Brand = {
+/**
+ * A palette is the full set of brand colours for one look. Both the dark and
+ * light palettes share the exact same keys, so any screen can swap between them
+ * just by reading `usePalette()` instead of a fixed object.
+ */
+export type Palette = {
+  primary: string;
+  primaryDark: string;
+  primaryLight: string;
+  green: string;
+  greenDark: string;
+  ink: string;
+  inkSoft: string;
+  surface: string;
+  surfaceMuted: string;
+  border: string;
+  star: string;
+  glow: string;
+};
+
+/** The original premium black-and-purple look — the app's default. */
+export const BrandDark: Palette = {
   primary: '#B96BFF', // bright vivid violet — buttons, prices, accents
   primaryDark: '#7C3AED', // brighter royal purple — headers & hero surfaces
   primaryLight: '#32245A', // soft purple tint for fills on dark
@@ -46,7 +67,34 @@ export const Brand = {
   border: '#2C2247', // subtle purple hairline borders
   star: '#FBBF24', // warm gold for ratings
   glow: '#B96BFF', // shadow/glow accent
-} as const;
+};
+
+/**
+ * The light look — clean lavender-white surfaces with the same royal-purple
+ * brand accent, so it still feels like Kasi Market, just bright. Headers stay
+ * purple on purpose to keep the brand pop against the light body.
+ */
+export const BrandLight: Palette = {
+  primary: '#7C3AED', // royal purple — buttons, prices, accents on light
+  primaryDark: '#7C3AED', // headers & hero surfaces stay brand purple
+  primaryLight: '#EDE6FF', // soft purple tint for fills on light
+  green: '#16A34A', // slightly deeper green for contrast on white
+  greenDark: '#15803D',
+  ink: '#1A1330', // near-black purple text
+  inkSoft: '#6B6480', // muted grey-purple secondary text
+  surface: '#FFFFFF', // cards & panels — clean white
+  surfaceMuted: '#F5F3FB', // app background — soft lavender-white
+  border: '#E7E2F2', // light hairline borders
+  star: '#F59E0B', // warm amber for ratings
+  glow: '#B96BFF', // shadow/glow accent
+};
+
+/** Legacy alias — the dark palette. Prefer `usePalette()` in screens. */
+export const Brand = BrandDark;
+
+/** Look up a palette by mode. */
+export const Palettes = { dark: BrandDark, light: BrandLight } as const;
+export type ThemeMode = keyof typeof Palettes;
 
 export const Fonts = Platform.select({
   ios: {
