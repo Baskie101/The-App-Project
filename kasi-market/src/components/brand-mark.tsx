@@ -1,64 +1,62 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet, View } from 'react-native';
 
 /**
- * The Kasi Market logo mark — the "KM" monogram in its dark badge (Option B):
- * a rounded near-black square with the vivid violet letters. This matches the
- * app icon on the phone home screen, so the brand feels consistent everywhere.
+ * The Kasi Market logo mark — the geometric "KM" monogram (Option C) in its
+ * dark badge: a rounded near-black square with the violet KM strokes. This is
+ * the exact same artwork as the phone's app icon, so the brand stays consistent
+ * everywhere it appears (headers, splash/account screen, empty states, …).
  *
- * Pure React Native (no extra libraries) so it drops in anywhere — headers,
- * the splash/account screen, empty states, etc.
+ * The mark itself is a bundled PNG, so no extra drawing libraries are needed.
  */
 type Props = {
   /** Width & height of the badge in px. Defaults to 44. */
   size?: number;
   /** Badge background. Defaults to the icon's near-black purple. */
   badgeColor?: string;
-  /** Letter colour. Defaults to the brand's vivid violet. */
-  letterColor?: string;
   /**
-   * Draw only the "KM" letters with no badge behind them — handy on top of a
-   * surface that already has the right background.
+   * Show just the KM strokes with no badge behind them. Use `tone="white"` for
+   * the plain-white mark that sits nicely on a purple/coloured surface.
    */
   bare?: boolean;
+  /** Which artwork to use: the violet gradient (default) or flat white. */
+  tone?: 'violet' | 'white';
+};
+
+const ART = {
+  violet: require('../../assets/images/km-mark.png'),
+  white: require('../../assets/images/km-mark-white.png'),
 };
 
 export function BrandMark({
   size = 44,
   badgeColor = '#120A24',
-  letterColor = '#B96BFF',
   bare = false,
+  tone = 'violet',
 }: Props) {
-  // The letters fill most of the badge; corner radius scales with the size so
-  // it keeps the same friendly-square look at any dimension.
   const radius = Math.round(size * 0.24);
-  const fontSize = Math.round(size * 0.46);
+  // The mark fills ~64% of the badge, leaving a comfortable margin like the icon.
+  const markSize = Math.round(size * (bare ? 1 : 0.64));
 
-  const letters = (
-    <Text
-      allowFontScaling={false}
-      style={[styles.letters, { fontSize, color: letterColor }]}>
-      KM
-    </Text>
-  );
-
-  if (bare) {
-    return (
-      <View accessible accessibilityRole="image" accessibilityLabel="Kasi Market">
-        {letters}
-      </View>
-    );
-  }
-
-  return (
-    <View
+  const mark = (
+    <Image
+      source={ART[tone]}
+      style={{ width: markSize, height: markSize }}
+      resizeMode="contain"
       accessible
       accessibilityRole="image"
       accessibilityLabel="Kasi Market"
+    />
+  );
+
+  if (bare) return mark;
+
+  return (
+    <View
       style={[
         styles.badge,
         { width: size, height: size, borderRadius: radius, backgroundColor: badgeColor },
       ]}>
-      {letters}
+      {mark}
     </View>
   );
 }
@@ -67,11 +65,5 @@ const styles = StyleSheet.create({
   badge: {
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  letters: {
-    fontWeight: '800',
-    letterSpacing: -1,
-    textAlign: 'center',
-    includeFontPadding: false,
   },
 });

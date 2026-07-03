@@ -29,68 +29,75 @@ function KasiTabBar({ state, navigation }: BottomTabBarProps) {
 
   return (
     <View style={[styles.bar, { paddingBottom: Math.max(insets.bottom, 10) }]}>
-      {/* Left: the real tabs */}
-      <View style={styles.group}>
-        {state.routes.map((route, index) => {
-          const meta = TABS[route.name];
-          if (!meta) return null; // ignore anything that isn't a listed tab
-          const focused = state.index === index;
-          const color = focused ? p.primary : p.inkSoft;
-          return (
-            <Pressable
-              key={route.key}
-              accessibilityRole="button"
-              accessibilityState={focused ? { selected: true } : {}}
-              style={({ pressed }) => [styles.item, pressed && styles.pressed]}
-              onPress={() => {
-                const event = navigation.emit({
-                  type: 'tabPress',
-                  target: route.key,
-                  canPreventDefault: true,
-                });
-                if (!focused && !event.defaultPrevented) {
-                  navigation.navigate(route.name);
-                }
-              }}>
-              <Image
-                source={meta.icon}
-                style={styles.icon}
-                tintColor={color}
-                contentFit="contain"
-              />
-              <Text style={[styles.label, { color }]}>{meta.label}</Text>
-            </Pressable>
-          );
-        })}
-      </View>
+      {/* The real tabs (Home, Categories) */}
+      {state.routes.map((route, index) => {
+        const meta = TABS[route.name];
+        if (!meta) return null; // ignore anything that isn't a listed tab
+        const focused = state.index === index;
+        const color = focused ? p.primary : p.inkSoft;
+        return (
+          <Pressable
+            key={route.key}
+            accessibilityRole="button"
+            accessibilityState={focused ? { selected: true } : {}}
+            style={({ pressed }) => [styles.item, pressed && styles.pressed]}
+            onPress={() => {
+              const event = navigation.emit({
+                type: 'tabPress',
+                target: route.key,
+                canPreventDefault: true,
+              });
+              if (!focused && !event.defaultPrevented) {
+                navigation.navigate(route.name);
+              }
+            }}>
+            <Image
+              source={meta.icon}
+              style={styles.icon}
+              tintColor={color}
+              contentFit="contain"
+            />
+            <Text style={[styles.label, { color }]}>{meta.label}</Text>
+          </Pressable>
+        );
+      })}
 
-      {/* Right: Settings, then Cart */}
-      <View style={styles.group}>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Settings"
-          style={({ pressed }) => [styles.item, pressed && styles.pressed]}
-          onPress={() => router.push('/settings')}>
-          <Text style={styles.emojiIcon}>⚙️</Text>
-          <Text style={[styles.label, { color: p.inkSoft }]}>Settings</Text>
-        </Pressable>
+      {/* Group buys — a Stack screen, reached from the bar like a tab. */}
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel="Group buys"
+        style={({ pressed }) => [styles.item, pressed && styles.pressed]}
+        onPress={() => router.push('/group-buys')}>
+        <Text style={styles.emojiIcon}>🤝</Text>
+        <Text style={[styles.label, { color: p.inkSoft }]}>Groups</Text>
+      </Pressable>
 
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={`Cart, ${cart.count} item${cart.count === 1 ? '' : 's'}`}
-          style={({ pressed }) => [styles.item, pressed && styles.pressed]}
-          onPress={() => router.push('/cart')}>
-          <View>
-            <Text style={styles.emojiIcon}>🛒</Text>
-            {cart.count > 0 ? (
-              <View style={styles.badge}>
-                <Text style={styles.badgeText}>{cart.count}</Text>
-              </View>
-            ) : null}
-          </View>
-          <Text style={[styles.label, { color: p.inkSoft }]}>Cart</Text>
-        </Pressable>
-      </View>
+      {/* Settings */}
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel="Settings"
+        style={({ pressed }) => [styles.item, pressed && styles.pressed]}
+        onPress={() => router.push('/settings')}>
+        <Text style={styles.emojiIcon}>⚙️</Text>
+        <Text style={[styles.label, { color: p.inkSoft }]}>Settings</Text>
+      </Pressable>
+
+      {/* Cart, with a live item-count badge */}
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={`Cart, ${cart.count} item${cart.count === 1 ? '' : 's'}`}
+        style={({ pressed }) => [styles.item, pressed && styles.pressed]}
+        onPress={() => router.push('/cart')}>
+        <View>
+          <Text style={styles.emojiIcon}>🛒</Text>
+          {cart.count > 0 ? (
+            <View style={styles.badge}>
+              <Text style={styles.badgeText}>{cart.count}</Text>
+            </View>
+          ) : null}
+        </View>
+        <Text style={[styles.label, { color: p.inkSoft }]}>Cart</Text>
+      </Pressable>
     </View>
   );
 }
@@ -111,22 +118,17 @@ const makeStyles = (p: Palette) =>
     bar: {
       flexDirection: 'row',
       alignItems: 'center',
-      justifyContent: 'space-between',
       backgroundColor: p.surface,
       borderTopWidth: 1,
       borderTopColor: p.border,
-      paddingHorizontal: 20,
+      paddingHorizontal: 8,
       paddingTop: 10,
     },
-    group: {
-      flexDirection: 'row',
-      gap: 22,
-    },
     item: {
+      flex: 1,
       alignItems: 'center',
       justifyContent: 'center',
       gap: 3,
-      minWidth: 50,
     },
     pressed: {
       opacity: 0.7,

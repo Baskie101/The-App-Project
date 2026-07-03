@@ -10,6 +10,7 @@ import { AnimatedSplashOverlay } from '@/components/animated-icon';
 import { AuthProvider } from '@/context/auth';
 import { CartProvider } from '@/context/cart';
 import { CurrencyProvider } from '@/context/currency';
+import { GroupBuysProvider } from '@/context/group-buys';
 import { ListingsProvider } from '@/context/listings';
 import { ModeProvider } from '@/context/mode';
 import { ThemeProvider, usePalette, useThemeMode } from '@/context/theme';
@@ -63,6 +64,8 @@ function RootNavigator() {
         <Stack.Screen name="checkout" options={{ title: 'Checkout' }} />
         <Stack.Screen name="settings" options={{ title: 'Settings' }} />
         <Stack.Screen name="edit-profile" options={{ title: 'Edit profile' }} />
+        <Stack.Screen name="group-buys" options={{ title: 'Group Buys' }} />
+        <Stack.Screen name="group-buy/[id]" options={{ title: 'Group Buy' }} />
         <Stack.Screen
           name="account"
           options={{ title: 'Account', presentation: 'modal' }}
@@ -79,10 +82,12 @@ export default function RootLayout() {
         <ModeProvider>
           <CurrencyProvider>
             <ListingsProvider>
-              <CartProvider>
-                <AnimatedSplashOverlay />
-                <RootNavigator />
-              </CartProvider>
+              <GroupBuysProvider>
+                <CartProvider>
+                  <AnimatedSplashOverlay />
+                  <RootNavigator />
+                </CartProvider>
+              </GroupBuysProvider>
             </ListingsProvider>
           </CurrencyProvider>
         </ModeProvider>
