@@ -11,6 +11,7 @@ import {
   View,
 } from 'react-native';
 
+import { MailingListSignup } from '@/components/mailing-list-signup';
 import { type Palette } from '@/constants/theme';
 import { useAuth } from '@/context/auth';
 import { usePalette, useThemeMode } from '@/context/theme';
@@ -19,7 +20,7 @@ export default function SettingsScreen() {
   const p = usePalette();
   const styles = useMemo(() => makeStyles(p), [p]);
   const { mode, setMode } = useThemeMode();
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
 
   return (
     <KeyboardAvoidingView
@@ -32,7 +33,7 @@ export default function SettingsScreen() {
         <Text style={styles.sectionTitle}>Appearance</Text>
         <View style={styles.card}>
           <Text style={styles.cardLabel}>Theme</Text>
-          <Text style={styles.cardHint}>Choose how Kasi Market looks.</Text>
+          <Text style={styles.cardHint}>Choose how Kasi Exchange looks.</Text>
           <View style={styles.segment}>
             <Pressable
               style={[styles.segmentOption, mode === 'dark' && styles.segmentActive]}
@@ -96,6 +97,42 @@ export default function SettingsScreen() {
             </Pressable>
           </View>
         )}
+
+        {user && (
+          <Pressable
+            style={({ pressed }) => [styles.row, pressed && { opacity: 0.85 }]}
+            onPress={async () => {
+              await logout();
+            }}>
+            <View style={styles.rowAvatar}>
+              <Text style={styles.rowAvatarText}>↩︎</Text>
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.rowTitle}>Log out</Text>
+              <Text style={styles.rowSubtitle}>Sign out of your account</Text>
+            </View>
+            <Text style={styles.rowChevron}>›</Text>
+          </Pressable>
+        )}
+
+        {/* ── Mailing list ─────────────────────────────────────────── */}
+        <Text style={styles.sectionTitle}>Newsletter</Text>
+        <MailingListSignup source="settings" />
+
+        {/* ── About ────────────────────────────────────────────────── */}
+        <Text style={styles.sectionTitle}>About</Text>
+        <Pressable
+          style={({ pressed }) => [styles.row, pressed && { opacity: 0.85 }]}
+          onPress={() => router.push('/about')}>
+          <View style={styles.rowAvatar}>
+            <Text style={styles.rowAvatarText}>ℹ️</Text>
+          </View>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.rowTitle}>About Us</Text>
+            <Text style={styles.rowSubtitle}>What Kasi Exchange is all about</Text>
+          </View>
+          <Text style={styles.rowChevron}>›</Text>
+        </Pressable>
       </ScrollView>
     </KeyboardAvoidingView>
   );

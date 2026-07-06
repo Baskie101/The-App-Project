@@ -15,6 +15,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 
+import { audience } from '@/data/audience';
+
 export type Role = 'buyer' | 'seller';
 
 /** The public info about a signed-in person (never carries the password). */
@@ -43,6 +45,8 @@ type AuthContextValue = {
     email: string;
     password: string;
     role: Role;
+    /** true if they ticked "keep me updated" — adds them to the mailing list. */
+    marketingOptIn?: boolean;
   }) => Promise<AuthResult>;
   login: (input: { email: string; password: string }) => Promise<AuthResult>;
   logout: () => Promise<void>;
@@ -104,6 +108,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     email,
     password,
     role,
+    marketingOptIn = false,
   }) => {
     const trimmedName = name.trim();
     const em = cleanEmail(email);
@@ -133,6 +138,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     const { password: _pw, ...publicUser } = account;
     await persistCurrent(publicUser);
+
+    // Add their email to the central mailing list. Fire-and-forget: if the list
+    // is briefly unreachable it must NOT block someone from signing up.
+    audience
+      .subscribe({
+        email: em,
+        name: trimmedName,
+        role,
+        marketingOptIn,
+        source: 'signup',
+      })
+      .catch(() => {
+        // ignore — the account was still created successfully
+      });
+
     return { ok: true };
   };
 

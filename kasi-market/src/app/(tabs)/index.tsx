@@ -88,7 +88,7 @@ export default function HomeScreen() {
             </Pressable>
           </View>
 
-          <Text style={styles.tagline}>Buy & sell — anywhere in the world.</Text>
+          <Text style={styles.tagline}>Sell and buy from anywhere in the world.</Text>
 
           <TextInput
             style={styles.search}

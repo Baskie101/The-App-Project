@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Kasi Market",
+    "name": "Kasi Exchange",
     "slug": "kasi-market",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -36,7 +36,7 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Allow Kasi Market to access your photos so you can set a profile picture."
+          "photosPermission": "Allow Kasi Exchange to access your photos so you can set a profile picture."
         }
       ]
     ],

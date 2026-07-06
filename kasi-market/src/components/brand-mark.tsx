@@ -1,7 +1,7 @@
 import { Image, StyleSheet, View } from 'react-native';
 
 /**
- * The Kasi Market logo mark — the geometric "KM" monogram (Option C) in its
+ * The Kasi Exchange logo mark — the geometric monogram (Option C) in its
  * dark badge: a rounded near-black square with the violet KM strokes. This is
  * the exact same artwork as the phone's app icon, so the brand stays consistent
  * everywhere it appears (headers, splash/account screen, empty states, …).
@@ -44,7 +44,7 @@ export function BrandMark({
       resizeMode="contain"
       accessible
       accessibilityRole="image"
-      accessibilityLabel="Kasi Market"
+      accessibilityLabel="Kasi Exchange"
     />
   );
 

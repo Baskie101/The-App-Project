@@ -67,7 +67,7 @@ export default function DeliveryDetailScreen() {
   const call = () => Linking.openURL(`tel:+${job.phone}`);
   const whatsapp = () => {
     const text = encodeURIComponent(
-      `Hi ${job.postedBy}, I can deliver your "${job.title}" on Kasi Market. When can I collect it?`,
+      `Hi ${job.postedBy}, I can deliver your "${job.title}" on Kasi Exchange. When can I collect it?`,
     );
     Linking.openURL(`https://wa.me/${job.phone}?text=${text}`);
   };
@@ -138,7 +138,7 @@ export default function DeliveryDetailScreen() {
               </Text>
             </View>
             <View style={styles.payRow}>
-              <Text style={styles.payRowLabel}>Kasi Market service fee</Text>
+              <Text style={styles.payRowLabel}>Kasi Exchange service fee</Text>
               <Text style={styles.payRowValue}>
                 {formatMoney(fees.serviceFee, job.currency)}
               </Text>

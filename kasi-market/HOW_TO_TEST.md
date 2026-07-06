@@ -1,4 +1,4 @@
-# 📱 How to Test Kasi Market on Your Phone
+# 📱 How to Test Kasi Exchange on Your Phone
 
 A simple guide for testing the app on your phone using **Expo Go**.
 

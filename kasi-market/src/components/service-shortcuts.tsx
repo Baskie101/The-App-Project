@@ -1,5 +1,5 @@
 /**
- * 🧭 Service shortcuts — a row of quick links to Kasi Market's community ways
+ * 🧭 Service shortcuts — a row of quick links to Kasi Exchange's community ways
  * to trade: Group Buys, Swap, and Deliver. Shown on the Home screen so people
  * discover these beyond the classic buy-and-sell grid.
  *
@@ -17,13 +17,14 @@ type Shortcut = {
   emoji: string;
   label: string;
   hint: string;
-  route: '/group-buys' | '/swaps' | '/delivery';
+  route: '/group-buys' | '/swaps' | '/delivery' | '/about';
 };
 
 const SHORTCUTS: Shortcut[] = [
   { emoji: '🤝', label: 'Group Buys', hint: 'Buy in bulk', route: '/group-buys' },
   { emoji: '🔄', label: 'Swap', hint: 'Trade, no cash', route: '/swaps' },
   { emoji: '📦', label: 'Deliver', hint: 'Earn cash', route: '/delivery' },
+  { emoji: 'ℹ️', label: 'About', hint: 'Our story', route: '/about' },
 ];
 
 export function ServiceShortcuts() {

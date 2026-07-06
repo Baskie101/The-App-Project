@@ -16,7 +16,7 @@ const TABS: Record<string, { label: string; icon: number }> = {
 };
 
 /**
- * Kasi Market's own bottom bar — replaces the OS-native tab bar so we control
+ * Kasi Exchange's own bottom bar — replaces the OS-native tab bar so we control
  * icon size, colours and branding. Home & Categories sit on the left; Settings
  * and the Cart sit on the right. Settings and Cart open their own screens; the
  * Cart shows a live item-count badge. Colours follow the active dark/light theme.

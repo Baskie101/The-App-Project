@@ -147,7 +147,7 @@ export default function SellScreen() {
               <Text style={styles.priceHintStrong}>
                 {formatMoney(sellerEstimate.sellerPayout, currency)}
               </Text>{' '}
-              per sale — Kasi Market keeps a small{' '}
+              per sale — Kasi Exchange keeps a small{' '}
               {Math.round(SELLER_COMMISSION_RATE * 100)}% (
               {formatMoney(sellerEstimate.sellerCommission, currency)}).
             </Text>

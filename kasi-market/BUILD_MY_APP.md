@@ -1,6 +1,6 @@
 # 🛠️ Building Your Custom Test App (one-time setup)
 
-Because Kasi Market uses Expo's newest version (SDK 56), the normal Expo Go app
+Because Kasi Exchange uses Expo's newest version (SDK 56), the normal Expo Go app
 can't open it yet. So we build your **own** test app once. After this, daily
 testing is just like before: `npm start` → scan QR → edit & save.
 
@@ -37,11 +37,11 @@ Back in the Terminal:
 ```
 npm start
 ```
-Open your new **"Kasi Market"** app on your phone (NOT Expo Go) and scan the QR.
+Open your new **"Kasi Exchange"** app on your phone (NOT Expo Go) and scan the QR.
 
 🎉 Done! From now on, every time you want to test:
 1. `npm start`
-2. Open your Kasi Market app → scan the QR
+2. Open your Kasi Exchange app → scan the QR
 3. Edit & save → it updates live
 
 ## When do I rebuild?

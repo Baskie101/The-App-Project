@@ -61,7 +61,7 @@ export default function GroupBuyDetailScreen() {
     try {
       await Share.share({
         message:
-          `Let's buy together and save! "${deal.title}" on Kasi Market — ` +
+          `Let's buy together and save! "${deal.title}" on Kasi Exchange — ` +
           `group price ${formatMoney(deal.groupPrice, deal.currency)} ${deal.unit} ` +
           `(normally ${formatMoney(deal.retailPrice, deal.currency)}). ` +
           `${deal.remaining} more needed to unlock it. 🤝`,

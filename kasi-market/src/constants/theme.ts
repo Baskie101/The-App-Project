@@ -15,7 +15,7 @@ export const Colors = {
     backgroundSelected: '#E0E1E6',
     textSecondary: '#60646C',
   },
-  // Kasi Market runs a single, premium dark identity — black & purple —
+  // Kasi Exchange runs a single, premium dark identity — black & purple —
   // so these dark tokens double as the app's default look on every device.
   dark: {
     text: '#F4F1FB',
@@ -29,7 +29,7 @@ export const Colors = {
 export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
 
 /**
- * Kasi Market brand palette — the colors that make the app feel like KM.
+ * Kasi Exchange brand palette — the colors that make the app feel like KE.
  * A premium black-and-purple identity: deep, near-black surfaces with a
  * vivid violet that carries energy, hustle and a high-end, night-market feel.
  */
@@ -71,7 +71,7 @@ export const BrandDark: Palette = {
 
 /**
  * The light look — clean lavender-white surfaces with the same royal-purple
- * brand accent, so it still feels like Kasi Market, just bright. Headers stay
+ * brand accent, so it still feels like Kasi Exchange, just bright. Headers stay
  * purple on purpose to keep the brand pop against the light body.
  */
 export const BrandLight: Palette = {

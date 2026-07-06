@@ -36,6 +36,7 @@ export function AuthForm({ onDone }: { onDone: () => void }) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [optIn, setOptIn] = useState(true);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -43,6 +44,7 @@ export function AuthForm({ onDone }: { onDone: () => void }) {
     setName('');
     setEmail('');
     setPassword('');
+    setOptIn(true);
     setError('');
   };
 
@@ -60,7 +62,7 @@ export function AuthForm({ onDone }: { onDone: () => void }) {
   const handleSignup = async () => {
     setBusy(true);
     setError('');
-    const res = await signUp({ name, email, password, role });
+    const res = await signUp({ name, email, password, role, marketingOptIn: optIn });
     setBusy(false);
     if (res.ok) onDone();
     else setError(res.error);
@@ -164,6 +166,19 @@ export function AuthForm({ onDone }: { onDone: () => void }) {
               onChangeText={setPassword}
               secureTextEntry
             />
+
+            {/* Mailing-list opt-in. Tick = OK to email them deals & updates. */}
+            <Pressable
+              style={styles.optInRow}
+              onPress={() => setOptIn((v) => !v)}
+              hitSlop={6}>
+              <View style={[styles.checkbox, optIn && styles.checkboxOn]}>
+                {optIn ? <Text style={styles.checkboxTick}>✓</Text> : null}
+              </View>
+              <Text style={styles.optInText}>
+                📧 Keep me updated with deals and news by email
+              </Text>
+            </Pressable>
 
             {error ? <Text style={styles.error}>{error}</Text> : null}
 
@@ -335,5 +350,35 @@ const makeStyles = (p: Palette) =>
     },
     roleOptionTextActive: {
       color: p.ink,
+    },
+    optInRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 10,
+      paddingVertical: 2,
+    },
+    checkbox: {
+      width: 24,
+      height: 24,
+      borderRadius: 7,
+      borderWidth: 1.5,
+      borderColor: p.border,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    checkboxOn: {
+      backgroundColor: p.primary,
+      borderColor: p.primary,
+    },
+    checkboxTick: {
+      color: '#fff',
+      fontWeight: '900',
+      fontSize: 14,
+    },
+    optInText: {
+      flex: 1,
+      color: p.inkSoft,
+      fontSize: 14,
+      lineHeight: 19,
     },
   });

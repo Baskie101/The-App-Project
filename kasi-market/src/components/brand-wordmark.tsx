@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 
 /**
- * The Kasi Market wordmark, written *vertically*: "KASI" and "MARKET" sit as
+ * The Kasi Exchange wordmark, written *vertically*: "KASI" and "EXCHANGE" sit as
  * two side-by-side columns, each letter stacked top-to-bottom. A compact,
  * boutique brand lockup that reads clearly while staying on-brand.
  *
@@ -13,7 +13,7 @@ type Props = {
   size?: number;
   /** Colour of the "KASI" column. */
   colorA?: string;
-  /** Colour of the "MARKET" column. */
+  /** Colour of the "EXCHANGE" column. */
   colorB?: string;
   /** Horizontal space between the two columns. */
   gap?: number;
@@ -24,7 +24,7 @@ type Props = {
 };
 
 const WORD_A = ['K', 'A', 'S', 'I'];
-const WORD_B = ['M', 'A', 'R', 'K', 'E', 'T'];
+const WORD_B = ['E', 'X', 'C', 'H', 'A', 'N', 'G', 'E'];
 
 export function BrandWordmark({
   size = 20,
@@ -62,7 +62,7 @@ export function BrandWordmark({
     <View
       accessible
       accessibilityRole="header"
-      accessibilityLabel="Kasi Market"
+      accessibilityLabel="Kasi Exchange"
       style={[styles.row, { gap }]}>
       {column(WORD_A, colorA, 'a')}
       {column(WORD_B, colorB, 'b')}

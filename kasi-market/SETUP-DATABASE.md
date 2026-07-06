@@ -53,6 +53,41 @@ create policy "Anyone can add a listing"
 > when you add seller accounts (login), we tighten this so people can only edit
 > their own listings.
 
+### Also create the `subscribers` table (your mailing list)
+
+This is the central list of everyone's email — from sign-ups (with the "keep me
+updated" tick) and from the "Stay in the loop" box in Settings. Paste this into
+the same **SQL Editor** and click **Run**:
+
+```sql
+-- Your mailing list: one row per email address.
+create table if not exists subscribers (
+  id               uuid primary key default gen_random_uuid(),
+  created_at       timestamptz not null default now(),
+  email            text not null unique,
+  name             text,
+  role             text,
+  marketing_opt_in boolean not null default false,
+  source           text
+);
+
+-- Let the app ADD people to the list, but NOT read the whole list back
+-- (so nobody can steal your email list from the app). You still see and
+-- export everything from the Supabase dashboard, which bypasses these rules.
+alter table subscribers enable row level security;
+
+create policy "Anyone can join the mailing list"
+  on subscribers for insert with check (true);
+```
+
+> `email` is **unique**, and the app "upserts" — if the same email joins again
+> it just updates their row instead of creating a duplicate.
+>
+> **To see or download your list:** open **Table Editor → subscribers**. The
+> `marketing_opt_in` column tells you who agreed to receive marketing (only
+> email those people). Use **Export → CSV** to download it for a tool like
+> Mailchimp or Brevo.
+
 ## 3. Copy your two keys
 
 1. Open **Project Settings** (gear icon) → **API**.

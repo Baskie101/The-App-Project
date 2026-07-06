@@ -55,7 +55,7 @@ export default function SwapDetailScreen() {
 
   const messageOwner = () => {
     const text = encodeURIComponent(
-      `Hi ${swap.owner}, I’d like to swap for your "${swap.offering}" on Kasi Market. ` +
+      `Hi ${swap.owner}, I’d like to swap for your "${swap.offering}" on Kasi Exchange. ` +
         `You’re after ${swap.wants} — here’s what I can offer…`,
     );
     Linking.openURL(`https://wa.me/${swap.phone}?text=${text}`);

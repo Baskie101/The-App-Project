@@ -98,14 +98,14 @@ export function calculateFees(subtotal: number): FeeBreakdown {
 /* ────────────────────────────────────────────────────────────────────────────
  * 🚗 DELIVERY FEE — our cut when someone requests a delivery
  *
- * The person requesting a delivery sets what the DRIVER earns. Kasi Market adds
+ * The person requesting a delivery sets what the DRIVER earns. Kasi Exchange adds
  * a small service fee on top — that fee is our profit. The driver always earns
  * exactly what was advertised; the requester pays the driver's pay + our fee.
  * One place to tune the rate (or zero it for a launch promo) and, later, to
  * collect it for real through a payment provider.
  * ──────────────────────────────────────────────────────────────────────────── */
 
-/** Kasi Market keeps this share of the driver's pay as a service fee. 0.1 = 10%. */
+/** Kasi Exchange keeps this share of the driver's pay as a service fee. 0.1 = 10%. */
 export const DELIVERY_FEE_RATE = 0.1;
 
 /** ...but never less than this, so tiny trips still earn us something (in Rand). */

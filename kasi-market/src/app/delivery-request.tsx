@@ -3,7 +3,7 @@
  *
  * You say what needs moving, where it goes, when, and what you'll pay the
  * driver. As you set the pay, we show the split live: what the driver earns,
- * Kasi Market's small service fee (our profit), and what you pay in total.
+ * Kasi Exchange's small service fee (our profit), and what you pay in total.
  * Posting saves it to the board where drivers can accept it.
  */
 
@@ -90,7 +90,7 @@ export default function DeliveryRequestScreen() {
       <ScrollView contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
         <Text style={styles.intro}>
           Post a parcel or errand and a driver nearby can pick it up. You pay them
-          directly — Kasi Market just adds a small service fee.
+          directly — Kasi Exchange just adds a small service fee.
         </Text>
 
         <Field label="What needs delivering?">
@@ -201,7 +201,7 @@ export default function DeliveryRequestScreen() {
             <Text style={styles.feeValue}>{formatMoney(fees.driverPay, 'ZAR')}</Text>
           </View>
           <View style={styles.feeRow}>
-            <Text style={styles.feeLabel}>Kasi Market service fee</Text>
+            <Text style={styles.feeLabel}>Kasi Exchange service fee</Text>
             <Text style={styles.feeValue}>{formatMoney(fees.serviceFee, 'ZAR')}</Text>
           </View>
           <View style={styles.feeDivider} />

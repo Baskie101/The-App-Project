@@ -69,7 +69,7 @@ export default function CheckoutScreen() {
             />
             <View style={styles.receiptDivider} />
             <ReceiptRow
-              label="💚 Kasi Market earned"
+              label="💚 Kasi Exchange earned"
               value={formatMoney(receipt.fees.yourNet, receipt.currency)}
               highlight
             />

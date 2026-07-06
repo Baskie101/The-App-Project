@@ -40,7 +40,7 @@ export default function ListingDetailScreen() {
   const call = () => Linking.openURL(`tel:+${listing.phone}`);
   const whatsapp = () => {
     const text = encodeURIComponent(
-      `Hi ${listing.business}, I saw your "${listing.title}" on Kasi Market. Is it still available?`,
+      `Hi ${listing.business}, I saw your "${listing.title}" on Kasi Exchange. Is it still available?`,
     );
     Linking.openURL(`https://wa.me/${listing.phone}?text=${text}`);
   };
@@ -121,7 +121,7 @@ export default function ListingDetailScreen() {
       {/* Sticky buy bar */}
       <View style={styles.contactBar}>
         <SafeAreaView edges={['bottom']}>
-          {/* Buy in-app — this is how Kasi Market earns a service fee */}
+          {/* Buy in-app — this is how Kasi Exchange earns a service fee */}
           <View style={styles.buyRow}>
             <Pressable
               style={({ pressed }) => [styles.cartBtn, pressed && styles.btnPressed]}

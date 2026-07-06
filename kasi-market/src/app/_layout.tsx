@@ -60,11 +60,12 @@ function RootNavigator() {
         <Stack.Screen name="listing/[id]" options={{ title: 'Listing' }} />
         <Stack.Screen
           name="sell"
-          options={{ title: 'Sell on Kasi Market', presentation: 'modal' }}
+          options={{ title: 'Sell on Kasi Exchange', presentation: 'modal' }}
         />
         <Stack.Screen name="cart" options={{ title: 'Your Cart' }} />
         <Stack.Screen name="checkout" options={{ title: 'Checkout' }} />
         <Stack.Screen name="settings" options={{ title: 'Settings' }} />
+        <Stack.Screen name="about" options={{ title: 'About Us' }} />
         <Stack.Screen name="edit-profile" options={{ title: 'Edit profile' }} />
         <Stack.Screen name="group-buys" options={{ title: 'Group Buys' }} />
         <Stack.Screen name="group-buy/[id]" options={{ title: 'Group Buy' }} />

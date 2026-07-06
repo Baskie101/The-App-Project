@@ -70,6 +70,24 @@ export default function AccountScreen() {
 
       <Pressable
         style={({ pressed }) => [styles.outlineBtn, pressed && styles.pressed]}
+        onPress={() => {
+          router.back();
+          router.push('/settings');
+        }}>
+        <Text style={styles.outlineBtnText}>⚙️  Settings</Text>
+      </Pressable>
+
+      <Pressable
+        style={({ pressed }) => [styles.outlineBtn, pressed && styles.pressed]}
+        onPress={() => {
+          router.back();
+          router.push('/about');
+        }}>
+        <Text style={styles.outlineBtnText}>About Kasi Exchange</Text>
+      </Pressable>
+
+      <Pressable
+        style={({ pressed }) => [styles.outlineBtn, pressed && styles.pressed]}
         onPress={async () => {
           await logout();
         }}>
