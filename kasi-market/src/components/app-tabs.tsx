@@ -8,21 +8,22 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { type Palette } from '@/constants/theme';
 import { useCart } from '@/context/cart';
 import { usePalette } from '@/context/theme';
+import { useTransactions } from '@/context/transactions';
 
-// The two real navigation tabs, in order (left side of the bar).
+// The real navigation tab(s), in order (left side of the bar).
 const TABS: Record<string, { label: string; icon: number }> = {
   index: { label: 'Home', icon: require('@/assets/images/tabIcons/home.png') },
-  explore: { label: 'Categories', icon: require('@/assets/images/tabIcons/explore.png') },
 };
 
 /**
  * Kasi Exchange's own bottom bar — replaces the OS-native tab bar so we control
- * icon size, colours and branding. Home & Categories sit on the left; Settings
- * and the Cart sit on the right. Settings and Cart open their own screens; the
- * Cart shows a live item-count badge. Colours follow the active dark/light theme.
+ * icon size, colours and branding. Home sits on the left; Trades, the Cart and
+ * Settings open their own screens. The Cart shows a live item-count badge, and
+ * Trades opens your past transactions. Colours follow the active dark/light theme.
  */
 function KasiTabBar({ state, navigation }: BottomTabBarProps) {
   const cart = useCart();
+  const { pending } = useTransactions();
   const p = usePalette();
   const insets = useSafeAreaInsets();
   const styles = useMemo(() => makeStyles(p), [p]);
@@ -62,14 +63,25 @@ function KasiTabBar({ state, navigation }: BottomTabBarProps) {
         );
       })}
 
-      {/* Settings */}
+      {/* Trades — your past transactions, with a "needs your attention" badge */}
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel="Settings"
+        accessibilityLabel={
+          pending.length > 0
+            ? `Transactions, ${pending.length} awaiting you`
+            : 'Transactions'
+        }
         style={({ pressed }) => [styles.item, pressed && styles.pressed]}
-        onPress={() => router.push('/settings')}>
-        <Text style={styles.emojiIcon}>⚙️</Text>
-        <Text style={[styles.label, { color: p.inkSoft }]}>Settings</Text>
+        onPress={() => router.push('/transactions')}>
+        <View>
+          <Text style={styles.emojiIcon}>🧾</Text>
+          {pending.length > 0 ? (
+            <View style={styles.alertBadge}>
+              <Text style={styles.badgeText}>{pending.length}</Text>
+            </View>
+          ) : null}
+        </View>
+        <Text style={[styles.label, { color: p.inkSoft }]}>Transactions</Text>
       </Pressable>
 
       {/* Cart, with a live item-count badge */}
@@ -87,6 +99,16 @@ function KasiTabBar({ state, navigation }: BottomTabBarProps) {
           ) : null}
         </View>
         <Text style={[styles.label, { color: p.inkSoft }]}>Cart</Text>
+      </Pressable>
+
+      {/* Settings */}
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel="Settings"
+        style={({ pressed }) => [styles.item, pressed && styles.pressed]}
+        onPress={() => router.push('/settings')}>
+        <Text style={styles.emojiIcon}>⚙️</Text>
+        <Text style={[styles.label, { color: p.inkSoft }]}>Settings</Text>
       </Pressable>
     </View>
   );
@@ -140,6 +162,21 @@ const makeStyles = (p: Palette) =>
       top: -6,
       right: -11,
       backgroundColor: p.green,
+      minWidth: 18,
+      height: 18,
+      borderRadius: 999,
+      alignItems: 'center',
+      justifyContent: 'center',
+      paddingHorizontal: 4,
+      borderWidth: 2,
+      borderColor: p.surface,
+    },
+    // Red "needs your attention" badge on the Trades tab.
+    alertBadge: {
+      position: 'absolute',
+      top: -6,
+      right: -11,
+      backgroundColor: '#EF4444',
       minWidth: 18,
       height: 18,
       borderRadius: 999,

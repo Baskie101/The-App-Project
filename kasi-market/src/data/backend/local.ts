@@ -57,6 +57,7 @@ export const localBackend: ListingsBackend = {
       phone: input.phone,
       image: input.image?.trim() || fallbackImage(input.title || id),
       rating: 0,
+      agreementTerms: input.agreementTerms?.trim() || undefined,
       userPosted: true,
     };
     const existing = await readUserListings();

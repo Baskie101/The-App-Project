@@ -11,7 +11,6 @@ import {
   View,
 } from 'react-native';
 
-import { MailingListSignup } from '@/components/mailing-list-signup';
 import { type Palette } from '@/constants/theme';
 import { useAuth } from '@/context/auth';
 import { usePalette, useThemeMode } from '@/context/theme';
@@ -115,9 +114,26 @@ export default function SettingsScreen() {
           </Pressable>
         )}
 
-        {/* ── Mailing list ─────────────────────────────────────────── */}
-        <Text style={styles.sectionTitle}>Newsletter</Text>
-        <MailingListSignup source="settings" />
+        {/* ── Your activity ────────────────────────────────────────── */}
+        {user && (
+          <>
+            <Text style={styles.sectionTitle}>Your activity</Text>
+            <Pressable
+              style={({ pressed }) => [styles.row, pressed && { opacity: 0.85 }]}
+              onPress={() => router.push('/transactions')}>
+              <View style={styles.rowAvatar}>
+                <Text style={styles.rowAvatarText}>🧾</Text>
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.rowTitle}>Trade history</Text>
+                <Text style={styles.rowSubtitle}>
+                  Past trades &amp; signed agreements
+                </Text>
+              </View>
+              <Text style={styles.rowChevron}>›</Text>
+            </Pressable>
+          </>
+        )}
 
         {/* ── About ────────────────────────────────────────────────── */}
         <Text style={styles.sectionTitle}>About</Text>

@@ -18,6 +18,8 @@ export type NewListingInput = {
   phone: string;
   description: string;
   image?: string;
+  /** The seller's own trade-agreement terms for this product (optional). */
+  agreementTerms?: string;
 };
 
 export type ListingsBackend = {

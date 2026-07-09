@@ -36,7 +36,12 @@ export default function AccountScreen() {
   // ── Logged in: a little profile card. ──────────────────────────────────────
   return (
     <ScrollView contentContainerStyle={styles.body}>
-      <View style={styles.avatar}>
+      <Pressable
+        style={({ pressed }) => [styles.avatar, pressed && styles.pressed]}
+        onPress={() => {
+          router.back();
+          router.push('/edit-profile');
+        }}>
         {user.avatar ? (
           <Image
             source={{ uri: user.avatar }}
@@ -48,9 +53,19 @@ export default function AccountScreen() {
             {user.name.charAt(0).toUpperCase()}
           </Text>
         )}
-      </View>
+        <View style={styles.cameraBadge}>
+          <Text style={styles.cameraIcon}>📷</Text>
+        </View>
+      </Pressable>
       <Text style={styles.name}>{user.name}</Text>
       <Text style={styles.email}>{user.email}</Text>
+      <Pressable
+        onPress={() => {
+          router.back();
+          router.push('/edit-profile');
+        }}>
+        <Text style={styles.editLink}>Edit profile</Text>
+      </Pressable>
       <View style={styles.roleBadge}>
         <Text style={styles.roleBadgeText}>
           {user.role === 'seller' ? '🛍️ Seller account' : '🛒 Buyer account'}
@@ -72,9 +87,9 @@ export default function AccountScreen() {
         style={({ pressed }) => [styles.outlineBtn, pressed && styles.pressed]}
         onPress={() => {
           router.back();
-          router.push('/settings');
+          router.push('/transactions');
         }}>
-        <Text style={styles.outlineBtnText}>⚙️  Settings</Text>
+        <Text style={styles.outlineBtnText}>🧾  Trade history</Text>
       </Pressable>
 
       <Pressable
@@ -148,6 +163,29 @@ const makeStyles = (p: Palette) =>
       width: 84,
       height: 84,
       borderRadius: 999,
+    },
+    cameraBadge: {
+      position: 'absolute',
+      right: -2,
+      bottom: -2,
+      width: 30,
+      height: 30,
+      borderRadius: 999,
+      backgroundColor: p.surface,
+      borderWidth: 2,
+      borderColor: p.surfaceMuted,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    cameraIcon: {
+      fontSize: 13,
+    },
+    editLink: {
+      fontSize: 14,
+      fontWeight: '800',
+      color: p.primary,
+      textAlign: 'center',
+      marginTop: 2,
     },
     name: {
       fontSize: 22,

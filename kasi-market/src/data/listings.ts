@@ -22,6 +22,12 @@ export type Listing = {
   phone: string; // international format for call + WhatsApp, e.g. 27821234567
   rating: number;
   featured?: boolean;
+  /**
+   * The seller's own trade-agreement terms for THIS product (optional). When
+   * set, these are folded into the agreement both people sign when trading on
+   * this listing — e.g. "sold as-is, no refunds", "deposit required", etc.
+   */
+  agreementTerms?: string;
   /** True for listings a real user posted (vs. the seed demo data). */
   userPosted?: boolean;
 };

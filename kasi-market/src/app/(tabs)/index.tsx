@@ -20,7 +20,6 @@ import { ListingCard } from '@/components/listing-card';
 import { RoleToggle } from '@/components/role-toggle';
 import { ServiceShortcuts } from '@/components/service-shortcuts';
 import { usePalette, type Palette } from '@/context/theme';
-import { useAuth } from '@/context/auth';
 import { useListings } from '@/context/listings';
 import { CATEGORIES } from '@/data/listings';
 
@@ -28,7 +27,6 @@ export default function HomeScreen() {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<string>('All');
   const [refreshing, setRefreshing] = useState(false);
-  const { user } = useAuth();
   const { listings, loading, refresh } = useListings();
 
   const onRefresh = async () => {
@@ -69,7 +67,7 @@ export default function HomeScreen() {
 
           <View style={styles.headerRow}>
             <View style={styles.brandLockup}>
-              <BrandMark size={40} />
+              <BrandMark size={34} />
               <BrandWordmark
                 size={16}
                 colorA="#FFFFFF"
@@ -84,7 +82,6 @@ export default function HomeScreen() {
               style={({ pressed }) => [styles.iconBtn, pressed && { opacity: 0.85 }]}
               onPress={() => router.push('/account')}>
               <Text style={styles.cartIcon}>👤</Text>
-              {user ? <View style={styles.onlineDot} /> : null}
             </Pressable>
           </View>
 
@@ -174,9 +171,9 @@ const makeStyles = (p: Palette) => StyleSheet.create({
   header: {
     backgroundColor: p.primaryDark,
     paddingHorizontal: 16,
-    paddingBottom: 16,
-    borderBottomLeftRadius: 24,
-    borderBottomRightRadius: 24,
+    paddingBottom: 10,
+    borderBottomLeftRadius: 20,
+    borderBottomRightRadius: 20,
     shadowColor: p.glow,
     shadowOffset: { width: 0, height: 8 },
     shadowOpacity: 0.45,
@@ -188,8 +185,8 @@ const makeStyles = (p: Palette) => StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'flex-end',
     gap: 8,
-    marginTop: 4,
-    marginBottom: 6,
+    marginTop: 2,
+    marginBottom: 2,
   },
   modeHint: {
     fontSize: 11,
@@ -212,7 +209,7 @@ const makeStyles = (p: Palette) => StyleSheet.create({
     fontSize: 12,
     color: '#E9D5FF',
     fontWeight: '600',
-    marginTop: 8,
+    marginTop: 6,
   },
   iconBtn: {
     backgroundColor: 'rgba(255, 255, 255, 0.14)',
@@ -224,26 +221,15 @@ const makeStyles = (p: Palette) => StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  onlineDot: {
-    position: 'absolute',
-    top: 0,
-    right: 0,
-    width: 10,
-    height: 10,
-    borderRadius: 999,
-    backgroundColor: p.green,
-    borderWidth: 2,
-    borderColor: p.primaryDark,
-  },
   cartIcon: {
     fontSize: 15,
   },
   search: {
-    marginTop: 12,
+    marginTop: 10,
     backgroundColor: 'rgba(11, 7, 19, 0.55)',
     borderRadius: 14,
     paddingHorizontal: 14,
-    paddingVertical: 11,
+    paddingVertical: 10,
     fontSize: 14,
     color: '#ffffff',
     borderWidth: 1,

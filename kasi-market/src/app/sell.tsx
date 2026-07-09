@@ -39,6 +39,7 @@ export default function SellScreen() {
   const [country, setCountry] = useState('');
   const [phone, setPhone] = useState('');
   const [description, setDescription] = useState('');
+  const [agreementTerms, setAgreementTerms] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
   const priceValue = parseFloat(price.replace(',', '.'));
@@ -71,6 +72,7 @@ export default function SellScreen() {
         country: country.trim(),
         phone: phone.trim(),
         description: description.trim(),
+        agreementTerms: agreementTerms.trim() || undefined,
       });
 
       const where =
@@ -230,6 +232,26 @@ export default function SellScreen() {
             value={description}
             onChangeText={setDescription}
           />
+        </Field>
+
+        <Field label="Your trade agreement (optional)">
+          <TextInput
+            style={[styles.input, styles.textarea]}
+            placeholder={
+              'Set your own conditions for this product, e.g.\n' +
+              '• Sold as-is, no refunds\n' +
+              '• 50% deposit to reserve\n' +
+              '• Buyer collects within 3 days'
+            }
+            placeholderTextColor="#9aa0a6"
+            multiline
+            value={agreementTerms}
+            onChangeText={setAgreementTerms}
+          />
+          <Text style={styles.priceHint}>
+            📝 These terms become part of the agreement both of you sign when
+            someone buys this product. Leave blank to use the standard agreement.
+          </Text>
         </Field>
 
         <Pressable

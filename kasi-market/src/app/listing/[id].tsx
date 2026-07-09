@@ -37,6 +37,9 @@ export default function ListingDetailScreen() {
     );
   }
 
+  const makeDeal = () =>
+    router.push({ pathname: '/deal/[id]', params: { id: listing.id } });
+
   const call = () => Linking.openURL(`tel:+${listing.phone}`);
   const whatsapp = () => {
     const text = encodeURIComponent(
@@ -114,6 +117,18 @@ export default function ListingDetailScreen() {
           <Text style={styles.sectionLabel}>About</Text>
           <Text style={styles.description}>{listing.description}</Text>
 
+          {listing.agreementTerms?.trim() ? (
+            <>
+              <Text style={styles.sectionLabel}>Seller’s trade terms</Text>
+              <View style={styles.termsCard}>
+                <Text style={styles.termsText}>{listing.agreementTerms.trim()}</Text>
+                <Text style={styles.termsHint}>
+                  You’ll both agree to these when you sign the trade agreement.
+                </Text>
+              </View>
+            </>
+          ) : null}
+
           <View style={{ height: 200 }} />
         </View>
       </ScrollView>
@@ -146,6 +161,15 @@ export default function ListingDetailScreen() {
               style={({ pressed }) => [styles.waBtn, pressed && styles.btnPressed]}
               onPress={whatsapp}>
               <Text style={styles.waText}>💬 WhatsApp</Text>
+            </Pressable>
+          </View>
+
+          {/* Talked it over? Set up the deal and sign an agreement. */}
+          <View style={styles.dealInner}>
+            <Pressable
+              style={({ pressed }) => [styles.dealBtn, pressed && styles.btnPressed]}
+              onPress={makeDeal}>
+              <Text style={styles.dealText}>🤝 Make a deal &amp; sign agreement</Text>
             </Pressable>
           </View>
         </SafeAreaView>
@@ -192,6 +216,16 @@ const makeStyles = (p: Palette) => StyleSheet.create({
     marginBottom: 6,
   },
   description: { fontSize: 15, lineHeight: 22, color: p.ink },
+  termsCard: {
+    backgroundColor: p.surfaceMuted,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: p.border,
+    padding: 14,
+    gap: 8,
+  },
+  termsText: { fontSize: 14, lineHeight: 21, color: p.ink },
+  termsHint: { fontSize: 12, color: p.inkSoft, fontStyle: 'italic' },
   contactBar: {
     position: 'absolute',
     left: 0,
@@ -254,6 +288,19 @@ const makeStyles = (p: Palette) => StyleSheet.create({
     alignItems: 'center',
   },
   waText: { color: '#fff', fontWeight: '800', fontSize: 14 },
+  dealInner: {
+    paddingHorizontal: 16,
+    paddingTop: 10,
+  },
+  dealBtn: {
+    backgroundColor: p.surfaceMuted,
+    borderRadius: 14,
+    paddingVertical: 13,
+    alignItems: 'center',
+    borderWidth: 1.5,
+    borderColor: p.primary,
+  },
+  dealText: { color: p.primary, fontWeight: '900', fontSize: 15 },
   btnPressed: { opacity: 0.85 },
   missing: {
     flex: 1,

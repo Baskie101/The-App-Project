@@ -7,6 +7,7 @@ import {
 import { StatusBar } from 'expo-status-bar';
 
 import { AnimatedSplashOverlay } from '@/components/animated-icon';
+import { TradeLockOverlay } from '@/components/trade-lock-overlay';
 import { AuthProvider } from '@/context/auth';
 import { CartProvider } from '@/context/cart';
 import { CurrencyProvider } from '@/context/currency';
@@ -16,6 +17,7 @@ import { ListingsProvider } from '@/context/listings';
 import { ModeProvider } from '@/context/mode';
 import { SwapsProvider } from '@/context/swaps';
 import { ThemeProvider, usePalette, useThemeMode } from '@/context/theme';
+import { TransactionsProvider } from '@/context/transactions';
 
 /**
  * The navigation shell. It lives INSIDE the ThemeProvider so it can read the
@@ -58,6 +60,7 @@ function RootNavigator() {
         />
         <Stack.Screen name="seller" options={{ headerShown: false }} />
         <Stack.Screen name="listing/[id]" options={{ title: 'Listing' }} />
+        <Stack.Screen name="deal/[id]" options={{ title: 'Make a deal' }} />
         <Stack.Screen
           name="sell"
           options={{ title: 'Sell on Kasi Exchange', presentation: 'modal' }}
@@ -65,6 +68,8 @@ function RootNavigator() {
         <Stack.Screen name="cart" options={{ title: 'Your Cart' }} />
         <Stack.Screen name="checkout" options={{ title: 'Checkout' }} />
         <Stack.Screen name="settings" options={{ title: 'Settings' }} />
+        <Stack.Screen name="transactions" options={{ title: 'Trade History' }} />
+        <Stack.Screen name="transaction/[id]" options={{ title: 'Trade Record' }} />
         <Stack.Screen name="about" options={{ title: 'About Us' }} />
         <Stack.Screen name="edit-profile" options={{ title: 'Edit profile' }} />
         <Stack.Screen name="group-buys" options={{ title: 'Group Buys' }} />
@@ -82,6 +87,9 @@ function RootNavigator() {
           options={{ title: 'Account', presentation: 'modal' }}
         />
       </Stack>
+
+      {/* Safety gate: blocks the whole app while a trade needs your signature. */}
+      <TradeLockOverlay />
     </NavThemeProvider>
   );
 }
@@ -97,8 +105,10 @@ export default function RootLayout() {
                 <DeliveryJobsProvider>
                   <SwapsProvider>
                     <CartProvider>
-                      <AnimatedSplashOverlay />
-                      <RootNavigator />
+                      <TransactionsProvider>
+                        <AnimatedSplashOverlay />
+                        <RootNavigator />
+                      </TransactionsProvider>
                     </CartProvider>
                   </SwapsProvider>
                 </DeliveryJobsProvider>
