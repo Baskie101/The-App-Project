@@ -1,37 +1,24 @@
-# Visual Studio / .NET
-.vs/
-[Bb]in/
-[Oo]bj/
-[Dd]ebug/
-[Rr]elease/
-*.user
-*.suo
-*.userosscache
-*.sln.docstates
-*.cache
-*.log
+# Node / Expo ignores live in kasi-market/.gitignore.
+# This file is only for things that can turn up anywhere in the repo.
 
-# Build results
-[Dd]ebugPublic/
-[Rr]eleases/
-x64/
-x86/
-[Ww][Ii][Nn]32/
-[Aa][Rr][Mm]/
-build/
-bld/
+# Dependencies (safety net — kasi-market/.gitignore is the real one)
+node_modules/
 
-# NuGet
-*.nupkg
-packages/
-.nuget/
+# Environment / secrets
+.env
+.env.*.local
 
-# Rider / JetBrains
+# Editors
 .idea/
+.vs/
 
 # OS files
+.DS_Store
 Thumbs.db
 ehthumbs.db
 Desktop.ini
 $RECYCLE.BIN/
+
+# Logs & temp
+*.log
 *.tmp

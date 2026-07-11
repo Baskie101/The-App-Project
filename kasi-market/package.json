@@ -35,7 +35,6 @@
   "scripts": {
     "start": "expo start --go",
     "start:dev-client": "expo start --dev-client",
-    "reset-project": "node ./scripts/reset-project.js",
     "android": "expo start --go --android",
     "ios": "expo start --go --ios",
     "web": "expo start --web",
