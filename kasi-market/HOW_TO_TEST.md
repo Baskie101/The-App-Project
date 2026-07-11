@@ -5,7 +5,10 @@ A simple guide for testing the app on your phone using **Expo Go**.
 ## One-time setup (do this once)
 
 1. **Install "Expo Go"** on your phone from the Google Play Store (Android) or App Store (iPhone).
+   Make sure it's **up to date** — this app is built on Expo SDK 56, and an older
+   Expo Go won't be able to open it (it may crash on the splash screen).
 2. **Connect your phone to the same WiFi as your computer.** They must be on the same network to talk to each other.
+3. **Install the dependencies once:** `npm install`
 
 ## Every time you want to test
 
