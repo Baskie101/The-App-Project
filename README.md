@@ -1,19 +1,71 @@
-# The App Project
+# Kasi Exchange
 
-Project repository, set up so it can be worked on from any machine.
+A mobile marketplace where every trade is a **signed agreement**. Buyers and
+sellers agree on where they're meeting, when, and how they're paying — in
+writing — before money moves.
 
-## Getting started (working from home)
+Built with [Expo](https://expo.dev) (SDK 56) and React Native.
 
-```bash
-git clone https://github.com/<your-username>/The-App-Project.git
-cd The-App-Project
+## Four ways to trade
+
+| | |
+|---|---|
+| **Buy & sell** | Post a listing, browse, add to cart, check out. |
+| **Group buys** | Stokvel-style. Enough people join, the bulk price unlocks. |
+| **Swaps** | Barter board — offer what you have, list what you want. |
+| **Delivery** | An open job board. Post a run and set the driver's pay, or take one. |
+
+Around all of it sits the **safe-trading flow**: a deal becomes a plain-English
+agreement that both sides sign by name. Until you've signed yours, the app locks
+— no browsing, no starting a second deal.
+
+## Repo layout
+
+```
+.
+└── kasi-market/     ← the Expo app (this is the whole project)
 ```
 
-Open the solution in Visual Studio and start working. Commit and push your
-changes so they sync across machines:
+## Quick start
+
+You'll need [Node.js](https://nodejs.org) and the **Expo Go** app on your phone
+(from the Play Store / App Store — make sure it's up to date, an old version
+can't open an SDK 56 app).
 
 ```bash
-git add -A
-git commit -m "Describe your changes"
-git push
+cd kasi-market
+npm install
+npm start
 ```
+
+Scan the QR code with Expo Go. Edit a file, save, and it updates on your phone
+instantly.
+
+Full walkthrough: **[kasi-market/HOW_TO_TEST.md](kasi-market/HOW_TO_TEST.md)**
+
+## Docs
+
+| File | What it covers |
+|---|---|
+| [HOW_TO_TEST.md](kasi-market/HOW_TO_TEST.md) | Running the app on your phone. Start here. |
+| [SETUP-DATABASE.md](kasi-market/SETUP-DATABASE.md) | Switching from on-device storage to a real shared Supabase database. |
+| [BUILD_MY_APP.md](kasi-market/BUILD_MY_APP.md) | Building a standalone APK. Optional — you probably don't need it. |
+
+## Project status
+
+This is a **working prototype**, and the honest version is worth stating:
+
+- **No backend yet.** Everything is stored on the device (AsyncStorage). Two
+  phones share nothing — listings, accounts and trades don't sync. The Supabase
+  path is written and ready in `src/data/backend/`, it just needs keys filling in
+  (see `SETUP-DATABASE.md`).
+- **Payments are simulated.** Checkout waits 1.6 seconds and shows a tick. No
+  real money moves. Stripe is the intended path.
+- **Auth is a prototype.** Accounts live on-device; passwords are not hashed.
+  Not fit for real users.
+- Because storage is device-local, the *seller's* half of an agreement can't
+  reach them yet — the two-sided signing only becomes real once the shared
+  backend is on.
+
+Everything above is deliberately isolated behind one swappable module
+(`src/data/backend/`) so turning it on is a config change, not a rewrite.
