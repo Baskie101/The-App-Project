@@ -28,9 +28,14 @@ agreement that both sides sign by name. Until you've signed yours, the app locks
 
 ## Quick start
 
-You'll need [Node.js](https://nodejs.org) and the **Expo Go** app on your phone
-(from the Play Store / App Store — make sure it's up to date, an old version
-can't open an SDK 56 app).
+You'll need [Node.js](https://nodejs.org), and a **development build** of the app
+on your phone.
+
+> **Expo Go won't work.** It only supports one SDK version at a time — currently
+> SDK 54 — and this app is SDK 56. You build your own copy once (free, ~15 min,
+> Expo's cloud does it): **[BUILD_MY_APP.md](kasi-market/BUILD_MY_APP.md)**.
+
+Once you have the app installed:
 
 ```bash
 cd kasi-market
@@ -38,8 +43,8 @@ npm install
 npm start
 ```
 
-Scan the QR code with Expo Go. Edit a file, save, and it updates on your phone
-instantly.
+Scan the QR code with **your** Kasi Exchange app (not Expo Go). Edit a file,
+save, and it updates on your phone instantly — no rebuilding.
 
 Full walkthrough: **[kasi-market/HOW_TO_TEST.md](kasi-market/HOW_TO_TEST.md)**
 
@@ -47,9 +52,9 @@ Full walkthrough: **[kasi-market/HOW_TO_TEST.md](kasi-market/HOW_TO_TEST.md)**
 
 | File | What it covers |
 |---|---|
-| [HOW_TO_TEST.md](kasi-market/HOW_TO_TEST.md) | Running the app on your phone. Start here. |
+| [BUILD_MY_APP.md](kasi-market/BUILD_MY_APP.md) | Building your test app. **Required, once.** Start here. |
+| [HOW_TO_TEST.md](kasi-market/HOW_TO_TEST.md) | Running the app on your phone, day to day. |
 | [SETUP-DATABASE.md](kasi-market/SETUP-DATABASE.md) | Switching from on-device storage to a real shared Supabase database. |
-| [BUILD_MY_APP.md](kasi-market/BUILD_MY_APP.md) | Building a standalone APK. Optional — you probably don't need it. |
 
 ## Project status
 
